@@ -46,6 +46,17 @@ tr.champ td{background:rgba(245,197,66,.08)}
 .err{color:#fda4af}.loading{color:var(--mut);padding:18px;text-align:center}
 details{margin:10px 0}summary{cursor:pointer;color:var(--acc);font-weight:600}
 footer{color:var(--mut);text-align:center;font-size:.82rem;padding:10px}
+.clickable{cursor:pointer;color:var(--acc)} .clickable:hover{text-decoration:underline}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.mini button{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-size:.86rem;cursor:pointer}
+.mini button[aria-pressed="true"]{background:linear-gradient(135deg,var(--a),var(--acc));color:#04121f;font-weight:700;border-color:transparent}
+.chk{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--mut)}
+.scrollbox{max-height:420px;overflow:auto}
+.cmpbar{height:18px;border-radius:6px;background:var(--card2);overflow:hidden;display:flex;margin:4px 0 10px}
+.cmpbar div{height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--mut)}
+svg.chart{width:100%;height:auto;display:block}
+input[type=range]{width:100%}
 </style>
 </head>
 <body>
@@ -69,12 +80,76 @@ footer{color:var(--mut);text-align:center;font-size:.82rem;padding:10px}
 </div>
 <div id="pal-out" class="loading">Cargando palmarés…</div>
 </div>
+
+<div class="card"><h2>Rankings de la competición</h2>
+<div class="mini" id="pal-crank-tabs">
+<button data-m="teams" aria-pressed="true">Equipos</button><button data-m="mgrs" aria-pressed="false">Mánagers</button><button data-m="countries" aria-pressed="false">Países</button>
+</div>
+<div class="controls">
+<label>Desde temporada<input type="number" id="pal-crank-from" min="1" placeholder="Primera"></label>
+<label>Hasta temporada<input type="number" id="pal-crank-to" min="1" placeholder="Última"></label>
+<button class="ghost" id="pal-invert" type="button">Invertir orden</button>
+</div>
+<div class="mini" id="pal-chart-btns">
+<button data-c="bars">Gráfica de barras</button><button data-c="donut">Gráfica circular</button><button data-c="evo">Evolución</button>
+</div>
+<div id="pal-crank-out" class="loading">…</div>
+<div id="pal-chart-out"></div>
+</div>
+
+<div class="card"><h2>Rankings globales</h2>
+<div class="mini" id="pal-grank-tabs">
+<button data-m="clubs" aria-pressed="true">Clubes</button><button data-m="mgrs" aria-pressed="false">Mánagers</button><button data-m="sels" aria-pressed="false">Selecciones</button>
+</div>
+<div class="controls">
+<label>Buscar<input type="search" id="pal-grank-q" placeholder="Buscar en el ranking…"></label>
+<label>Temporadas<select id="pal-grank-limit"><option value="0">Todas las temp.</option><option value="3">Últimas 3 temp.</option><option value="5">Últimas 5 temp.</option><option value="10">Últimas 10 temp.</option></select></label>
+<label>País<select id="pal-grank-country"><option value="">Todos</option></select></label>
+</div>
+<div class="pills">
+<label class="chk"><input type="checkbox" id="pal-excl-filiales"> Excluir filiales</label>
+<label class="chk"><input type="checkbox" id="pal-excl-femeninas"> Excluir femeninas</label>
+</div>
+<div id="pal-grank-out" class="loading">…</div>
+</div>
+
+<div class="card"><h2>Ficha de equipo o mánager</h2>
+<div class="controls">
+<label>Equipo o mánager<input type="text" id="pal-entity" list="pal-entities" placeholder="Ej.: Liverpool, VictorPro…"><datalist id="pal-entities"></datalist></label>
+<button class="act" id="pal-entity-btn" type="button">Ver ficha</button>
+<button class="ghost" id="pal-copy" type="button">Copiar logros</button>
+</div>
+<div id="pal-entity-out"><p class="mut small">Títulos, subcampeonatos, récords, premios, último título, participaciones y gráficas de cualquier equipo, selección o mánager. También puedes pulsar un nombre en los rankings.</p></div>
+</div>
+
+<div class="card"><h2>Comparar equipos / mánagers</h2>
+<div class="controls">
+<label>Entidad 1<input type="text" id="pal-cmp-a" list="pal-entities" placeholder="Equipo o mánager 1"></label>
+<label>Entidad 2<input type="text" id="pal-cmp-b" list="pal-entities" placeholder="Equipo o mánager 2"></label>
+</div>
+<div class="mini">
+<button id="pal-cmp-btn">Comparar</button><button id="pal-cmp-random">Aleatorio</button><button id="pal-cmp-reset">Reiniciar</button>
+<label class="chk"><input type="checkbox" id="pal-cmp-highlight"> Resaltar el mayor</label>
+</div>
+<div id="pal-cmp-out"><p class="mut small">Elige dos entidades para comparar títulos y subcampeonatos, con detalle por competición.</p></div>
+</div>
+
+<div class="grid2">
+<div class="card"><h2>Temporada a temporada</h2>
+<div class="controls">
+<label>Temporada<input type="number" id="pal-season-num" min="1" value="37"></label>
+<button class="ghost" id="pal-season-prev" type="button">← Anterior</button>
+<button class="ghost" id="pal-season-next" type="button">Siguiente →</button>
+</div>
+<div id="pal-season-out" class="loading">…</div></div>
+<div class="card"><h2>¿Sabías que…?</h2><div id="pal-sabias" class="loading">…</div></div>
+</div>
 <div class="grid2">
 <div class="card"><h2>Club / selección más laureado</h2><div id="pal-rank-teams" class="loading">…</div></div>
 <div class="card"><h2>Mánager más laureado</h2><div id="pal-rank-mgrs" class="loading">…</div></div>
 </div>
 <div class="card"><h2>Equipo y mánager del año</h2><div id="pal-year" class="loading">…</div>
-<details><summary>Período de cada temporada</summary><div id="pal-periods" class="small mut">…</div></details></div>
+<details><summary>Período de cada temporada</summary><div id="pal-periods" class="small mut">…</div><h3>Temporadas iniciadas tras un reset</h3><div id="pal-reset" class="pills"></div></details></div>
 </section>
 
 <section id="sec-clasificaciones" hidden>
@@ -160,7 +235,7 @@ async function loadPalmares(){try{
  const [h157,h116,h115]=await Promise.all([fetchText(FORO+'h157-alltimehonoursdb-html'),fetchText(FORO+'h116-teamandmanageroftheyear-html'),fetchText(FORO+'h115-seasonbyseason-html')]);
  honours=parseHonours(preText(h157));
  $('#pal-comp').innerHTML=honours.map((c,i)=>`<option value="${i}">${esc(c.name)} (${c.editions||c.rows.length})</option>`).join('');
- renderPalmares();renderRankings();
+ renderPalmares();renderRankings();loadPalmaresExtra(h116,h115);
  const years=preText(h116).split('\n').filter(l=>l.trim()).map(l=>l.split(':').map(x=>x.trim()));
  $('#pal-year').innerHTML='<div class="scroll"><table><tr><th>Temporada</th><th>Equipo del año</th><th>Mánager del año</th></tr>'+
   years.map(y=>{const p=(y[1]||'').split('/').map(x=>x.trim());return `<tr><td>${esc(y[0])}</td><td>${badgeImg(p[0])}${esc(p[0]||'')}</td><td>${esc(p[1]||'')}</td></tr>`}).join('')+'</table></div>';
@@ -183,7 +258,250 @@ function renderRankings(){const teams=new Map(),mgrs=new Map();
   rows.map(([k,v],i)=>`<tr${i===0?' class="champ"':''}><td class="n">${i+1}</td><td>${img?badgeImg(k):''}${esc(k)}</td><td class="n"><b>${v.t}</b></td><td class="n">${v.s}</td></tr>`).join('')+'</table></div>';
  $('#pal-rank-teams').innerHTML=tbl(top(teams),true);
  $('#pal-rank-mgrs').innerHTML=tbl(top(mgrs),false);}
-$('#pal-comp').onchange=renderPalmares;$('#pal-q').oninput=renderPalmares;
+$('#pal-comp').onchange=()=>{renderPalmares();renderCompRanking();$('#pal-chart-out').innerHTML=''};$('#pal-q').oninput=renderPalmares;
+
+/* ---------- Palmarés avanzado (equivalente a listofhonours, código propio) ---------- */
+const SEL_COMPS=new Set(['Copa América','Copa África','Copa Asia-Oceanía','Copa Confederaciones','Eurocopa','Mundial','Nations League','Eurocopa femenina']);
+const isSelComp=c=>SEL_COMPS.has(c.name);
+const isFemComp=c=>/femenina/i.test(c.name);
+const isFilialComp=c=>/filiales|sub ?21|sub ?23|youth/i.test(c.name);
+const cleanMgr=n=>String(n||'').replace(/[@"]/g,'').trim();
+const validName=n=>n&&!/^(S\.M\.|No se|Ningún|Ningun)/.test(n);
+let awards=[],teamCountry={},countryNames={},appearances={},allSeasons=[],crankMode='teams',grankMode='clubs',invertOrder=false,evoTimer=null;
+const PALETTE=['#3b82f6','#f43f5e','#22d3ee','#f5c542','#34d399','#a78bfa','#fb923c','#f472b6','#94a3b8','#4ade80'];
+
+function barChart(data,title){if(!data.length)return'<p class="mut small">Sin datos para la gráfica.</p>';
+ const max=Math.max(...data.map(d=>d[1])),h=data.length*26+34;
+ return `<h3>${esc(title)}</h3><svg class="chart" viewBox="0 0 640 ${h}" role="img" aria-label="${esc(title)}">`+
+ data.map(([k,v],i)=>{const y=8+i*26,w=Math.max(2,v/max*330);
+  return `<text x="0" y="${y+15}" fill="#e8edf7" font-size="13">${esc(String(k).slice(0,30))}</text><rect x="215" y="${y+2}" width="${w}" height="17" rx="4" fill="${PALETTE[i%PALETTE.length]}"/><text x="${222+w}" y="${y+15}" fill="#93a0bb" font-size="13" font-weight="700">${v}</text>`}).join('')+'</svg>'}
+function donutChart(data,title){const tot=data.reduce((a,d)=>a+d[1],0);if(!tot)return'';
+ let off=0;const segs=data.map(([k,v],i)=>{const f=v/tot;const el=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${PALETTE[i%PALETTE.length]}" stroke-width="7" stroke-dasharray="${f*100} ${100-f*100}" stroke-dashoffset="${25-off*100}"/>`;off+=f;return el}).join('');
+ return `<h3>${esc(title)}</h3><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><svg viewBox="0 0 42 42" width="170" height="170" role="img" aria-label="${esc(title)}">${segs}<text x="21" y="20" text-anchor="middle" fill="#e8edf7" font-size="7" font-weight="700">${tot}</text><text x="21" y="25.5" text-anchor="middle" fill="#93a0bb" font-size="3.4">títulos</text></svg><div class="legend" style="flex-direction:column;gap:5px">${data.map(([k,v],i)=>`<span><span style="color:${PALETTE[i%PALETTE.length]}">■</span> ${esc(k)}: <b>${v}</b> (${(v/tot*100).toFixed(1)}%)</span>`).join('')}</div></div>`}
+function lineChart(series,labels,title){const W=640,H=300,pl=42,pb=34,pt=16,pr=12;
+ const max=Math.max(1,...series.flatMap(s=>s.data)),n=labels.length;
+ const X=i=>pl+(n<2?0:i/(n-1))*(W-pl-pr),Y=v=>H-pb-(v/max)*(H-pb-pt);
+ let g='';for(let v=0;v<=max;v+=Math.max(1,Math.ceil(max/6)))g+=`<line x1="${pl}" y1="${Y(v)}" x2="${W-pr}" y2="${Y(v)}" stroke="#24304d"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" fill="#93a0bb" font-size="11">${v}</text>`;
+ const step=Math.max(1,Math.ceil(n/12));
+ for(let i=0;i<n;i+=step)g+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle" fill="#93a0bb" font-size="11">${esc(labels[i])}</text>`;
+ const lines=series.map((s,si)=>`<polyline fill="none" stroke="${PALETTE[si%PALETTE.length]}" stroke-width="2.5" points="${s.data.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/><circle cx="${X(n-1)}" cy="${Y(s.data[n-1])}" r="4" fill="${PALETTE[si%PALETTE.length]}"/>`).join('');
+ return `<h3>${esc(title)}</h3><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${g}${lines}</svg><div class="legend">${series.map((s,i)=>`<span><span style="color:${PALETTE[i%PALETTE.length]}">■</span> ${esc(s.name)}: <b>${s.data[n-1]}</b></span>`).join('')}</div>`}
+
+async function loadPalmaresExtra(h116,h115){try{
+ awards=preText(h116).split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+  const m=l.match(/^Temporada\s+(\d+):\s*(.+?)\s*\/\s*(.+?)\s*\/\s*(.+)$/);
+  return m?{season:+m[1],team:m[2].trim(),manager:cleanMgr(m[3]),url:m[4].trim()}:null}).filter(Boolean);
+ const pl=preText(h115).split('\n');const ri=pl.findIndex(l=>l.includes('TEMPORADAS INICIADAS TRAS UN RESET'));
+ if(ri>=0)$('#pal-reset').innerHTML=pl.slice(ri+1).join(' ').split(',').map(x=>x.trim()).filter(Boolean).map(n=>`<span class="pill">Temporada ${esc(n)}</span>`).join('');
+ const [h126,h139,h133]=await Promise.all([fetchText(FORO+'h126-teamappearancesdb-html'),fetchText(FORO+'h139-fullnamefifacodespanish-html'),fetchText(FORO+'h133-alltimetablesdb-html')]);
+ for(const l of preText(h126).split('\n')){const m=l.trim().match(/^(.+?)\s*\(([A-Z]{3})\)$/);if(m)teamCountry[m[1].trim()]=m[2]}
+ for(const m of preText(h139).matchAll(/"([^"]+)":\s*"([a-z]{3})"/g))countryNames[m[2].toUpperCase()]=m[1];
+ if(!tables.length)tables=parseTables(preText(h133));
+ for(const t of tables)for(const r of t.rows){const a=appearances[r.team]||(appearances[r.team]={seasons:new Set()});a.seasons.add(t.season)}
+ allSeasons=[...new Set(honours.flatMap(c=>c.rows.map(r=>r.season)))].sort((a,b)=>b-a);
+ const countries=[...new Set(Object.values(teamCountry))].map(c=>countryNames[c]||c).sort((a,b)=>a.localeCompare(b,'es'));
+ $('#pal-grank-country').innerHTML='<option value="">Todos</option>'+countries.map(c=>`<option>${esc(c)}</option>`).join('');
+ const ents=entityNames();
+ $('#pal-entities').innerHTML=ents.map(e=>`<option value="${esc(e)}">`).join('');
+ renderCompRanking();renderGlobalRanking();renderSeasonView();renderSabias();
+}catch(e){$('#pal-grank-out').innerHTML=`<p class="err">No se pudieron cargar los datos avanzados (${esc(e.message)}).</p>`}}
+function entityNames(){const teams=new Set(),mgrs=new Set();
+ for(const c of honours)for(const r of c.rows){if(validName(r.champ))teams.add(r.champ);if(validName(r.runner))teams.add(r.runner);
+  if(validName(cleanMgr(r.mgrChamp)))mgrs.add(cleanMgr(r.mgrChamp));if(validName(cleanMgr(r.mgrRunner)))mgrs.add(cleanMgr(r.mgrRunner))}
+ return [...teams,...mgrs].sort((a,b)=>a.localeCompare(b,'es'))}
+function countTitles(rows,key){const m=new Map();
+ for(const r of rows){const k=key(r);if(validName(k))m.set(k,(m.get(k)||0)+1)}
+ return [...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es'))}
+function compRankingData(){const c=honours[+$('#pal-comp').value||0];if(!c)return{c:null,data:[]};
+ const from=+$('#pal-crank-from').value||0,to=+$('#pal-crank-to').value||999;
+ const rows=c.rows.filter(r=>r.season>=from&&r.season<=to);
+ let data;
+ if(crankMode==='mgrs')data=countTitles(rows,r=>cleanMgr(r.mgrChamp));
+ else if(crankMode==='countries')data=countTitles(rows,r=>{const code=teamCountry[r.champ];return code?(countryNames[code]||code):''});
+ else data=countTitles(rows,r=>r.champ);
+ return{c,data}}
+function renderCompRanking(){const{c,data}=compRankingData();if(!c)return;
+ const rows=invertOrder?data.slice().reverse():data;
+ const label=crankMode==='mgrs'?'Mánager':crankMode==='countries'?'País':'Equipo';
+ $('#pal-crank-out').className='';
+ $('#pal-crank-out').innerHTML=`<p class="mut small">${esc(c.name)} · clasificación por ${label.toLowerCase()} (títulos)${invertOrder?' · orden invertido':''}</p>
+ <div class="scroll scrollbox"><table><tr><th class="n">#</th><th>${label}</th><th class="n">Títulos</th></tr>
+ ${rows.map(([k,v],i)=>`<tr${i===0&&!invertOrder?' class="champ"':''}><td class="n">${invertOrder?rows.length-i:i+1}</td><td>${crankMode==='teams'?badgeImg(k):''}<span class="clickable" data-entity="${esc(k)}">${esc(k)}</span></td><td class="n"><b>${v}</b></td></tr>`).join('')||'<tr><td colspan="3" class="mut">Sin títulos en ese rango.</td></tr>'}
+ </table></div>`;bindEntities($('#pal-crank-out'))}
+function renderCompChart(type){const{c,data}=compRankingData();if(!c)return;const out=$('#pal-chart-out');
+ if(type==='bars')out.innerHTML=barChart(data.slice(0,15),`Títulos en ${c.name} (top 15)`);
+ else if(type==='donut'){const top=data.slice(0,9),rest=data.slice(9).reduce((a,d)=>a+d[1],0);
+  out.innerHTML=donutChart(rest?[...top,['Resto',rest]]:top,`Distribución de títulos en ${c.name}`)}
+ else renderEvolution(c)}
+function renderEvolution(c){const rows=c.rows.slice().sort((a,b)=>a.season-b.season||(a.edition||0)-(b.edition||0));
+ const totals=countTitles(rows,r=>r.champ).slice(0,5).map(d=>d[0]);
+ const out=$('#pal-chart-out');
+ out.innerHTML=`<div class="controls"><label>Edición hasta<input type="range" id="pal-evo-range" min="1" max="${rows.length}" value="${rows.length}"></label>
+ <label>Velocidad<select id="pal-evo-speed"><option value="900">Lenta</option><option value="450" selected>Media</option><option value="180">Rápida</option></select></label>
+ <button class="ghost" id="pal-evo-play" type="button">▶ Reproducir evolución</button></div><div id="pal-evo-chart"></div>`;
+ const draw=upto=>{const part=rows.slice(0,upto);
+  const series=totals.map(name=>{let acc=0;return{name,data:part.map(r=>acc+=r.champ===name?1:0)}});
+  $('#pal-evo-chart').innerHTML=lineChart(series,part.map(r=>'T'+r.season),`Evolución de títulos en ${c.name} (top 5 histórico, hasta la edición ${upto} de ${rows.length})`)};
+ draw(rows.length);
+ $('#pal-evo-range').oninput=e=>draw(+e.target.value);
+ $('#pal-evo-play').onclick=()=>{const btn=$('#pal-evo-play'),range=$('#pal-evo-range');
+  if(evoTimer){clearInterval(evoTimer);evoTimer=null;btn.textContent='▶ Reproducir evolución';return}
+  let i=1;btn.textContent='⏸ Pausar';
+  evoTimer=setInterval(()=>{range.value=i;draw(i);i++;if(i>rows.length){clearInterval(evoTimer);evoTimer=null;btn.textContent='▶ Reproducir evolución'}},+$('#pal-evo-speed').value)}}
+function globalRankingData(){const limit=+$('#pal-grank-limit').value;
+ const seasons=limit?new Set(allSeasons.slice(0,limit)):null;
+ const exclF=$('#pal-excl-filiales').checked,exclFem=$('#pal-excl-femeninas').checked;
+ const m=new Map();const add=k=>{if(validName(k))m.set(k,(m.get(k)||0)+1)};
+ for(const c of honours){const sel=isSelComp(c);
+  if(grankMode==='clubs'&&sel)continue;if(grankMode==='sels'&&!sel)continue;
+  if(exclF&&isFilialComp(c))continue;if(exclFem&&isFemComp(c))continue;
+  for(const r of c.rows){if(seasons&&!seasons.has(r.season))continue;
+   add(grankMode==='mgrs'?cleanMgr(r.mgrChamp):r.champ)}}
+ let data=[...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es'));
+ const country=$('#pal-grank-country').value;
+ if(country&&grankMode==='clubs')data=data.filter(([k])=>(countryNames[teamCountry[k]]||teamCountry[k])===country);
+ return data}
+function renderGlobalRanking(){if(!honours.length)return;const data=globalRankingData();
+ const q=norm($('#pal-grank-q').value);
+ const rows=data.map((d,i)=>[...d,i+1]).filter(([k])=>!q||norm(k).includes(q));
+ $('#pal-grank-out').className='';
+ $('#pal-grank-out').innerHTML=`<p class="mut small">${data.length} ${grankMode==='mgrs'?'mánagers':grankMode==='sels'?'selecciones':'clubes'} con títulos${q?` · ${rows.length} con «${esc($('#pal-grank-q').value)}»`:''}</p>
+ <div class="scroll scrollbox"><table><tr><th class="n">#</th><th>Nombre</th><th class="n">Títulos</th></tr>
+ ${rows.map(([k,v,pos])=>`<tr${pos===1?' class="champ"':''}><td class="n">${pos}</td><td>${grankMode!=='mgrs'?badgeImg(k):''}<span class="clickable" data-entity="${esc(k)}">${esc(k)}</span></td><td class="n"><b>${v}</b></td></tr>`).join('')||'<tr><td colspan="3" class="mut">Sin resultados.</td></tr>'}
+ </table></div>`;bindEntities($('#pal-grank-out'))}
+function entityStats(name){const st={name,type:null,titles:0,runners:0,details:new Map(),lastTitle:null,partners:new Map()};
+ const det=comp=>st.details.get(comp)||st.details.set(comp,{champ:[],runner:[]}).get(comp);
+ for(const c of honours)for(const r of c.rows){
+  const isTeam=r.champ===name||r.runner===name;
+  const isMgr=cleanMgr(r.mgrChamp)===name||cleanMgr(r.mgrRunner)===name;
+  if(isTeam){st.type='team';
+   if(r.champ===name){st.titles++;det(c.name).champ.push(r.season);
+    if(!st.lastTitle||r.season>st.lastTitle.season)st.lastTitle={season:r.season,comp:c.name};
+    if(validName(cleanMgr(r.mgrChamp)))st.partners.set(cleanMgr(r.mgrChamp),(st.partners.get(cleanMgr(r.mgrChamp))||0)+1)}
+   if(r.runner===name){st.runners++;det(c.name).runner.push(r.season)}}
+  else if(isMgr){st.type='manager';
+   if(cleanMgr(r.mgrChamp)===name){st.titles++;det(c.name).champ.push(r.season);
+    if(!st.lastTitle||r.season>st.lastTitle.season)st.lastTitle={season:r.season,comp:c.name};
+    if(validName(r.champ))st.partners.set(r.champ,(st.partners.get(r.champ)||0)+1)}
+   if(cleanMgr(r.mgrRunner)===name){st.runners++;det(c.name).runner.push(r.season)}}}
+ return st}
+function entityRecords(name,type){const recs=[];
+ for(const c of honours){const data=countTitles(c.rows,r=>type==='manager'?cleanMgr(r.mgrChamp):r.champ);
+  if(data.length&&data[0][1]>0){const top=data.filter(d=>d[1]===data[0][1]);
+   if(top.some(d=>d[0]===name))recs.push({comp:c.name,wins:data[0][1],shared:top.length>1})}}
+ const aw=countTitles(awards.map(a=>({x:type==='manager'?a.manager:a.team})),r=>r.x);
+ if(aw.length&&aw[0][1]>0){const top=aw.filter(d=>d[1]===aw[0][1]);
+  if(top.some(d=>d[0]===name))recs.push({comp:type==='manager'?'Mánager del año TSM':'Equipo del año TSM',wins:aw[0][1],shared:top.length>1})}
+ return recs}
+let currentEntity=null;
+function showEntity(name){name=String(name||'').trim();if(!name)return;
+ $('#pal-entity').value=name;
+ const st=entityStats(name),out=$('#pal-entity-out');currentEntity=st;
+ if(!st.type){out.innerHTML='<p class="err">Entidad no encontrada en el palmarés. Elige una de la lista.</p>';return}
+ const isMgr=st.type==='manager';
+ const myAwards=awards.filter(a=>(isMgr?a.manager:a.team)===name);
+ const recs=entityRecords(name,st.type);
+ const partner=[...st.partners.entries()].sort((a,b)=>b[1]-a[1])[0];
+ const app=appearances[name];
+ const appSeasons=app?[...app.seasons].sort((a,b)=>a-b):[];
+ const country=teamCountry[name]?(countryNames[teamCountry[name]]||teamCountry[name]):'';
+ const byDecade=new Map();
+ for(const d of st.details.values())for(const s of d.champ){const k='T'+(Math.floor((s-1)/10)*10+1)+'–T'+(Math.floor((s-1)/10)*10+10);byDecade.set(k,(byDecade.get(k)||0)+1)}
+ const byComp=[...st.details.entries()].map(([k,d])=>[k,d.champ.length]).filter(d=>d[1]>0).sort((a,b)=>b[1]-a[1]);
+ const list=(kind)=>[...st.details.entries()].filter(([,d])=>d[kind].length)
+  .sort((a,b)=>b[1][kind].length-a[1][kind].length)
+  .map(([comp,d])=>`<li><b>${esc(comp)}</b> (${d[kind].length}): ${d[kind].slice().sort((a,b)=>a-b).map(s=>'T'+s).join(', ')}</li>`).join('')||'<li class="mut">Ninguno.</li>';
+ out.innerHTML=`
+ <h3>${isMgr?'':badgeImg(name)}${esc(name)} <span class="tag">${isMgr?'Mánager':(SEL_COMPS.size&&honours.some(c=>isSelComp(c)&&c.rows.some(r=>r.champ===name))?'Selección / equipo':'Equipo')}</span>${country?`<span class="tag">${esc(country)}</span>`:''}</h3>
+ <div class="pills"><span class="pill">Títulos <b>${st.titles}</b></span><span class="pill">Subcampeonatos <b>${st.runners}</b></span>
+ <span class="pill">Récords <b>${recs.length}</b></span><span class="pill">Premios <b>${myAwards.length}</b></span>
+ ${st.lastTitle?`<span class="pill">Último título <b>T${st.lastTitle.season}</b> (${esc(st.lastTitle.comp)})</span>`:''}
+ ${appSeasons.length?`<span class="pill">Participaciones en liga <b>${appSeasons.length}</b> (T${appSeasons[0]}–T${appSeasons[appSeasons.length-1]})</span>`:''}</div>
+ ${partner?`<p class="small">${isMgr?'Equipo con mayor número de éxitos':'Mánager con más títulos en el equipo'}: <span class="clickable" data-entity="${esc(partner[0])}">${esc(partner[0])}</span> (${partner[1]} título${partner[1]!==1?'s':''})</p>`:''}
+ <div class="grid2"><div><h3>Títulos (${st.titles})</h3><ul class="small">${list('champ')}</ul>
+ <h3>Subcampeonatos (${st.runners})</h3><ul class="small">${list('runner')}</ul></div>
+ <div><h3>Récords (${recs.length})</h3><ul class="small">${recs.map(r=>`<li><b>${esc(r.comp)}</b> (${r.wins} ${r.comp.includes('año')?'premios':'títulos'})${r.shared?' *':''}</li>`).join('')||'<li class="mut">Ninguno.</li>'}</ul>
+ ${recs.some(r=>r.shared)?'<p class="mut small">* Récord compartido</p>':''}
+ <h3>Premios (${myAwards.length})</h3><ul class="small">${myAwards.length?`<li>${isMgr?'Mánager':'Equipo'} del año: ${myAwards.map(a=>'T'+a.season).join(', ')}</li>`:'<li class="mut">Ninguno.</li>'}</ul>
+ ${appSeasons.length?`<h3>Participaciones</h3><p class="small">Total: ${appSeasons.length} · Primera: T${appSeasons[0]} · Última: T${appSeasons[appSeasons.length-1]}<br><span class="mut">${appSeasons.map(s=>'T'+s).join(', ')}</span></p>`:''}
+ </div></div>
+ ${barChart([...byDecade.entries()].sort(),'Títulos por bloque de 10 temporadas')}
+ ${byComp.length>1?donutChart(byComp.slice(0,9),'Títulos por competición'):''}`;
+ bindEntities(out)}
+function bindEntities(root){root.querySelectorAll('[data-entity]').forEach(el=>el.onclick=()=>{showEntity(el.dataset.entity);
+ $('#pal-entity').scrollIntoView({behavior:'smooth',block:'center'})})}
+function compareEntities(){const A=$('#pal-cmp-a').value.trim(),B=$('#pal-cmp-b').value.trim(),out=$('#pal-cmp-out');
+ if(!A||!B){out.innerHTML='<p class="err">Selecciona dos entidades para comparar.</p>';return}
+ if(norm(A)===norm(B)){out.innerHTML='<p class="err">Selecciona dos entidades diferentes.</p>';return}
+ const a=entityStats(A),b=entityStats(B);
+ if(!a.type||!b.type){out.innerHTML='<p class="err">Alguna entidad no consta en el palmarés.</p>';return}
+ const bar=(label,va,vb)=>{const tot=va+vb||1;return `<p class="small" style="margin:8px 0 2px"><b>${label}</b></p>
+  <div class="cmpbar"><div style="background:var(--a);width:${va/tot*100}%"></div><div style="background:var(--b);width:${vb/tot*100}%"></div></div>
+  <div class="legend"><span style="color:var(--a)">${esc(A)}: <b>${va}</b></span><span style="color:var(--b)">${esc(B)}: <b>${vb}</b></span></div>`};
+ const comps=[...new Set([...a.details.keys(),...b.details.keys()])].sort((x,y)=>x.localeCompare(y,'es'));
+ const hl=$('#pal-cmp-highlight').checked;
+ const cell=(v,other)=>`<td class="n"${hl&&v>other?' style="background:rgba(245,197,66,.15);font-weight:700"':''}>${v}</td>`;
+ out.innerHTML=bar('Campeonatos',a.titles,b.titles)+bar('Subcampeonatos',a.runners,b.runners)+
+ `<details open><summary>Detalle por competición</summary><div class="scroll"><table>
+ <tr><th>Competición</th><th class="n">${esc(A)} 🏆</th><th class="n">${esc(B)} 🏆</th><th class="n">${esc(A)} sub.</th><th class="n">${esc(B)} sub.</th></tr>
+ ${comps.map(c=>{const da=a.details.get(c)||{champ:[],runner:[]},db=b.details.get(c)||{champ:[],runner:[]};
+  return `<tr><td>${esc(c)}</td>${cell(da.champ.length,db.champ.length)}${cell(db.champ.length,da.champ.length)}${cell(da.runner.length,db.runner.length)}${cell(db.runner.length,da.runner.length)}</tr>`}).join('')}
+ </table></div></details>`}
+function renderSeasonView(){const n=+$('#pal-season-num').value||37;
+ const rows=[];for(const c of honours)for(const r of c.rows)if(r.season===n)rows.push({comp:c.name,...r});
+ $('#pal-season-out').className='';
+ $('#pal-season-out').innerHTML=rows.length?`<p class="mut small">Temporada ${n} · ${rows.length} competiciones disputadas</p>
+ <div class="scroll scrollbox"><table><tr><th>Competición</th><th>Campeón</th><th>Subcampeón</th><th>Mánager camp.</th></tr>
+ ${rows.map(r=>`<tr><td>${esc(r.comp)}</td><td>${badgeImg(r.champ)}<span class="clickable" data-entity="${esc(r.champ)}"><b>${esc(r.champ)}</b></span></td><td>${badgeImg(r.runner)}${esc(r.runner)}</td><td>${esc(cleanMgr(r.mgrChamp))}</td></tr>`).join('')}
+ </table></div>`:`<p class="mut">Sin competiciones registradas en la temporada ${n}.</p>`;
+ bindEntities($('#pal-season-out'))}
+function renderSabias(){const mgrTeams=new Map(),mgrRunners=new Map();
+ for(const c of honours)for(const r of c.rows){const m=cleanMgr(r.mgrChamp);
+  if(validName(m)){if(!mgrTeams.has(m))mgrTeams.set(m,new Set());mgrTeams.get(m).add(r.champ)}
+  const mr=cleanMgr(r.mgrRunner);if(validName(mr))mgrRunners.set(mr,(mgrRunners.get(mr)||0)+1)}
+ const mostTeams=[...mgrTeams.entries()].map(([k,v])=>[k,v.size]).sort((a,b)=>b[1]-a[1])[0];
+ const mostRunner=[...mgrRunners.entries()].sort((a,b)=>b[1]-a[1])[0];
+ const days=Math.floor((Date.now()-new Date(2010,1,15))/864e5);
+ $('#pal-sabias').className='';
+ $('#pal-sabias').innerHTML=`<ul class="small">
+ <li>… <span class="clickable" data-entity="${esc(mostTeams[0])}">${esc(mostTeams[0])}</span> es el mánager que ha ganado títulos con más equipos diferentes, con <b>${mostTeams[1]}</b>?</li>
+ <li>… el mánager que más subcampeonatos acumula es <span class="clickable" data-entity="${esc(mostRunner[0])}">${esc(mostRunner[0])}</span>, con <b>${mostRunner[1]}</b>?</li>
+ <li>… no se disputó ninguna competición europea durante la primera temporada?</li>
+ <li>… la Eurocopa femenina de 2025 fue la primera competición femenina de la historia de TSM?</li>
+ <li>… TSM se fundó hace <b>${days.toLocaleString('es-ES')}</b> días?</li>
+ <li>… el <span class="clickable" data-entity="Manchester City">Manchester City</span> no alcanzó su primera final de Champions League hasta la temporada 37?</li>
+ <li>… la Conference League se fundó como una competición de filiales?</li></ul>`;
+ bindEntities($('#pal-sabias'))}
+document.querySelectorAll('#pal-crank-tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#pal-crank-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ crankMode=b.dataset.m;renderCompRanking();$('#pal-chart-out').innerHTML=''});
+document.querySelectorAll('#pal-grank-tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#pal-grank-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ grankMode=b.dataset.m;renderGlobalRanking()});
+document.querySelectorAll('#pal-chart-btns button').forEach(b=>b.onclick=()=>renderCompChart(b.dataset.c));
+for(const id of ['#pal-crank-from','#pal-crank-to'])$(id).onchange=renderCompRanking;
+$('#pal-invert').onclick=()=>{invertOrder=!invertOrder;renderCompRanking()};
+for(const id of ['#pal-grank-limit','#pal-grank-country','#pal-excl-filiales','#pal-excl-femeninas'])$(id).onchange=renderGlobalRanking;
+$('#pal-grank-q').oninput=renderGlobalRanking;
+$('#pal-entity-btn').onclick=()=>showEntity($('#pal-entity').value);
+$('#pal-copy').onclick=async()=>{if(!currentEntity){showEntity($('#pal-entity').value);if(!currentEntity)return}
+ const st=currentEntity;
+ const txt=`${st.name} — Títulos: ${st.titles} · Subcampeonatos: ${st.runners}`+
+  [...st.details.entries()].map(([c,d])=>`\n${c}: ${d.champ.length} título(s)${d.champ.length?' ('+d.champ.map(s=>'T'+s).join(', ')+')':''}, ${d.runner.length} subcampeonato(s)`).join('');
+ try{await navigator.clipboard.writeText(txt);$('#pal-copy').textContent='¡Copiado!';setTimeout(()=>$('#pal-copy').textContent='Copiar logros',1600)}
+ catch(e){$('#pal-copy').textContent='No se pudo copiar'}};
+$('#pal-cmp-btn').onclick=compareEntities;
+$('#pal-cmp-highlight').onchange=()=>{if($('#pal-cmp-a').value&&$('#pal-cmp-b').value)compareEntities()};
+$('#pal-cmp-random').onclick=()=>{const ents=entityNames();
+ $('#pal-cmp-a').value=ents[Math.floor(Math.random()*ents.length)];
+ do{$('#pal-cmp-b').value=ents[Math.floor(Math.random()*ents.length)]}while($('#pal-cmp-b').value===$('#pal-cmp-a').value);
+ compareEntities()};
+$('#pal-cmp-reset').onclick=()=>{$('#pal-cmp-a').value='';$('#pal-cmp-b').value='';
+ $('#pal-cmp-out').innerHTML='<p class="mut small">Elige dos entidades para comparar títulos y subcampeonatos, con detalle por competición.</p>'};
+$('#pal-season-num').onchange=renderSeasonView;
+$('#pal-season-prev').onclick=()=>{$('#pal-season-num').value=Math.max(1,(+$('#pal-season-num').value||1)-1);renderSeasonView()};
+$('#pal-season-next').onclick=()=>{$('#pal-season-num').value=(+$('#pal-season-num').value||0)+1;renderSeasonView()};
+
 
 /* ---------- Clasificaciones históricas (h133) ---------- */
 let tables=[];
