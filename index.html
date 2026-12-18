@@ -89,6 +89,87 @@ input[type=range]{width:100%}
  .dropdown button{padding:12px}
 }
 
+
+/* ---------- Controles: scrollbars, buscadores, selectores, rangos ---------- */
+:root{color-scheme:dark}
+html{scrollbar-width:thin;scrollbar-color:#2b4a7a #0b1220}
+*{scrollbar-width:thin;scrollbar-color:#2b4a7a transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:rgba(18,26,43,.65);border-radius:999px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2b4a7a,#1d3a63);border-radius:999px;border:2px solid #0b1220}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--acc),var(--a))}
+::-webkit-scrollbar-corner{background:transparent}
+.scrollbox,.scroll{scrollbar-gutter:stable}
+.scrollbox::-webkit-scrollbar,.scroll::-webkit-scrollbar{width:9px;height:9px}
+.scrollbox::-webkit-scrollbar-track,.scroll::-webkit-scrollbar-track{background:rgba(11,18,32,.55)}
+select,input[type="search"],input[type="text"],input[type="number"]{
+ background:linear-gradient(180deg,#1a2742,#141f36);color:var(--tx);
+ border:1px solid #2b3d63;border-radius:12px;padding:11px 14px;font:inherit;width:100%;
+ min-height:46px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 8px rgba(0,0,0,.25);
+ transition:border-color .18s,box-shadow .18s,background .18s;outline:none}
+select:hover,input[type="search"]:hover,input[type="text"]:hover,input[type="number"]:hover{border-color:#3b5a8f}
+select:focus,input[type="search"]:focus,input[type="text"]:focus,input[type="number"]:focus{
+ border-color:var(--acc);box-shadow:0 0 0 3px rgba(34,211,238,.22),0 0 18px rgba(34,211,238,.18),inset 0 1px 0 rgba(255,255,255,.06)}
+::placeholder{color:#7d8fb3;opacity:1}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E"),linear-gradient(180deg,#1a2742,#141f36);
+ background-repeat:no-repeat;background-position:right 14px center,0 0;background-size:14px,100%}
+select option{background:#141f36;color:var(--tx)}
+input[type="number"]{appearance:textfield;-moz-appearance:textfield}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.field{position:relative;display:block;width:100%}
+.field .lupa{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#5f7cab;pointer-events:none;transition:color .18s}
+.field:focus-within .lupa{color:var(--acc)}
+.field input{padding-left:40px;padding-right:38px}
+.field .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:999px;
+ background:rgba(59,130,246,.16);color:#bcd2f2;font:inherit;font-size:15px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+.field .clear:hover{background:rgba(244,63,94,.28);color:#fff}
+.field.has-value .clear{display:flex}
+.controls label{font-weight:600;letter-spacing:.01em}
+button.act,button.ghost{min-height:46px;border-radius:12px;transition:filter .15s,transform .1s,border-color .15s}
+button.act:hover,button.ghost:hover{filter:brightness(1.14)}
+button.act:active,button.ghost:active{transform:translateY(1px)}
+button.ghost:hover{border-color:#3b5a8f}
+input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:6px;flex:none;cursor:pointer;
+ background:linear-gradient(180deg,#1a2742,#141f36);border:1px solid #2b3d63;position:relative;transition:background .15s,border-color .15s;margin:0}
+input[type="checkbox"]:hover{border-color:#3b5a8f}
+input[type="checkbox"]:checked{background:linear-gradient(135deg,var(--a),var(--acc));border-color:transparent}
+input[type="checkbox"]:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#04121f;font-weight:800;font-size:14px}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer;margin:0}
+input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--a),var(--acc));box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:999px;
+ background:radial-gradient(circle at 35% 30%,#fff,#bfe9ff 45%,var(--acc));border:2px solid #0b1220;box-shadow:0 0 0 3px rgba(34,211,238,.35),0 4px 12px rgba(0,0,0,.5);transition:box-shadow .15s}
+input[type="range"]::-webkit-slider-thumb:hover{box-shadow:0 0 0 5px rgba(34,211,238,.45),0 4px 14px rgba(0,0,0,.55)}
+input[type="range"]::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg,var(--a),var(--acc))}
+input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:999px;background:radial-gradient(circle at 35% 30%,#fff,#bfe9ff 45%,var(--acc));border:2px solid #0b1220;box-shadow:0 0 0 3px rgba(34,211,238,.35)}
+/* ---------- Evolución con Play: carrera de barras ---------- */
+.evo-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 2px}
+.evo-counter{font-size:1.55rem;font-weight:800;letter-spacing:.01em}
+.evo-counter .of{color:var(--mut);font-size:1rem;font-weight:600}
+.evo-season{color:var(--acc);font-weight:700}
+.evo-champ{color:var(--mut);font-size:.92rem}
+.evo-champ b{color:var(--gold)}
+.evo-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+.evo-play{min-width:150px;font-size:1.02rem;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.evo-speeds{display:flex;gap:6px}
+.evo-speeds button{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:inherit;font-size:.88rem;cursor:pointer;min-height:42px}
+.evo-speeds button[aria-pressed="true"]{background:linear-gradient(135deg,var(--a),var(--acc));color:#04121f;font-weight:700;border-color:transparent}
+.evo-timeline{flex:1 1 220px;min-width:180px}
+.race{position:relative;margin:10px 0 4px}
+.race-row{position:absolute;left:0;right:0;height:38px;display:flex;align-items:center;gap:9px;transition:transform .5s cubic-bezier(.22,.9,.28,1),opacity .35s;will-change:transform}
+.race-pos{width:26px;text-align:center;font-weight:800;color:var(--mut);font-variant-numeric:tabular-nums;flex:none}
+.race-row.first .race-pos{color:var(--gold)}
+.race-name{width:172px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:.93rem}
+.race-track{flex:1;height:24px;background:rgba(24,34,58,.75);border:1px solid rgba(43,61,99,.6);border-radius:8px;overflow:hidden;display:flex;min-width:60px}
+.race-bar{height:100%;border-radius:7px 0 0 7px;transition:width .5s cubic-bezier(.22,.9,.28,1);min-width:0}
+.race-run{height:100%;background:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 5px,rgba(255,255,255,.08) 5px 10px);transition:width .5s cubic-bezier(.22,.9,.28,1);min-width:0}
+.race-num{width:74px;flex:none;font-variant-numeric:tabular-nums;font-weight:800}
+.race-num small{color:var(--mut);font-weight:600}
+.race-empty{color:var(--mut);padding:22px 6px;text-align:center}
+@media(max-width:640px){.race-name{width:104px;font-size:.85rem}.race-num{width:56px;font-size:.88rem}.evo-counter{font-size:1.3rem}.evo-play{min-width:128px}}
+@media(prefers-reduced-motion:reduce){.race-row,.race-bar,.race-run{transition:none}}
+
 </style>
 </head>
 <body>
@@ -139,7 +220,7 @@ input[type=range]{width:100%}
 <button class="ghost" id="pal-invert" type="button">Invertir orden</button>
 </div>
 <div class="mini" id="pal-chart-btns">
-<button data-c="bars">Gráfica de barras</button><button data-c="donut">Gráfica circular</button><button data-c="evo">Evolución</button>
+<button data-c="bars">Gráfica de barras</button><button data-c="donut">Gráfica circular</button><button data-c="evo">▶ Evolución con Play</button>
 </div>
 <div id="pal-crank-out" class="loading">…</div>
 <div id="pal-chart-out"></div>
@@ -429,20 +510,76 @@ function renderCompChart(type){const{c,data}=compRankingData();if(!c)return;cons
   out.innerHTML=donutChart(rest?[...top,['Resto',rest]]:top,`Distribución de títulos en ${c.name}`)}
  else renderEvolution(c)}
 function renderEvolution(c){const rows=c.rows.slice().sort((a,b)=>a.season-b.season||(a.edition||0)-(b.edition||0));
- const totals=countTitles(rows,r=>r.champ).slice(0,5).map(d=>d[0]);
+ const keyOf=r=>crankMode==='mgrs'?cleanMgr(r.mgrChamp):crankMode==='countries'?((code=>code?(countryNames[code]||code):'')(teamCountry[r.champ])):r.champ;
+ const runOf=r=>crankMode==='mgrs'?cleanMgr(r.mgrRunner):crankMode==='countries'?((code=>code?(countryNames[code]||code):'')(teamCountry[r.runner])):r.runner;
+ const label=crankMode==='mgrs'?'mánagers':crankMode==='countries'?'países':'equipos';
+ const top5=countTitles(rows,keyOf).slice(0,5).map(d=>d[0]);
+ const colorOf={};countTitles(rows,keyOf).forEach(([k],i)=>colorOf[k]=PALETTE[i%PALETTE.length]);
  const out=$('#pal-chart-out');
- out.innerHTML=`<div class="controls"><label>Edición hasta<input type="range" id="pal-evo-range" min="1" max="${rows.length}" value="${rows.length}"></label>
- <label>Velocidad<select id="pal-evo-speed"><option value="900">Lenta</option><option value="450" selected>Media</option><option value="180">Rápida</option></select></label>
- <button class="ghost" id="pal-evo-play" type="button">▶ Reproducir evolución</button></div><div id="pal-evo-chart"></div>`;
- const draw=upto=>{const part=rows.slice(0,upto);
-  const series=totals.map(name=>{let acc=0;return{name,data:part.map(r=>acc+=r.champ===name?1:0)}});
-  $('#pal-evo-chart').innerHTML=lineChart(series,part.map(r=>'T'+r.season),`Evolución de títulos en ${c.name} (top 5 histórico, hasta la edición ${upto} de ${rows.length})`)};
- draw(rows.length);
- $('#pal-evo-range').oninput=e=>draw(+e.target.value);
- $('#pal-evo-play').onclick=()=>{const btn=$('#pal-evo-play'),range=$('#pal-evo-range');
-  if(evoTimer){clearInterval(evoTimer);evoTimer=null;btn.textContent='▶ Reproducir evolución';return}
-  let i=1;btn.textContent='⏸ Pausar';
-  evoTimer=setInterval(()=>{range.value=i;draw(i);i++;if(i>rows.length){clearInterval(evoTimer);evoTimer=null;btn.textContent='▶ Reproducir evolución'}},+$('#pal-evo-speed').value)}}
+ if(evoTimer){clearInterval(evoTimer);evoTimer=null}
+ out.innerHTML=`<h3>Evolución de títulos en ${esc(c.name)} · carrera de ${label}</h3>
+ <div class="evo-head"><span class="evo-counter" id="pal-evo-counter"></span><span class="evo-season" id="pal-evo-season"></span><span class="evo-champ" id="pal-evo-champ"></span></div>
+ <div class="evo-controls">
+  <button class="act evo-play" id="pal-evo-play" type="button">▶ Play</button>
+  <button class="ghost" id="pal-evo-reset" type="button">↺ Reiniciar</button>
+  <div class="evo-speeds" id="pal-evo-speeds" role="group" aria-label="Velocidad">
+   <button type="button" data-speed="1000" aria-pressed="false">Lenta</button>
+   <button type="button" data-speed="500" aria-pressed="true">Media</button>
+   <button type="button" data-speed="200" aria-pressed="false">Rápida</button>
+  </div>
+  <div class="evo-timeline"><input type="range" id="pal-evo-range" min="0" max="${rows.length}" value="${rows.length}" aria-label="Edición"></div>
+ </div>
+ <div class="race" id="pal-evo-race"></div>
+ <p class="mut small">Barra llena: títulos · franja rayada: subcampeonatos. Dale al Play y mira cómo se reordena la carrera edición a edición.</p>
+ <div id="pal-evo-chart"></div>`;
+ const race=$('#pal-evo-race'),range=$('#pal-evo-range'),playBtn=$('#pal-evo-play');
+ const rowEls=new Map();
+ let speed=500,current=rows.length;
+ function draw(upto){current=upto;range.value=upto;
+  const part=rows.slice(0,upto),titles=new Map(),runs=new Map();
+  for(const r of part){const k=keyOf(r);if(validName(k))titles.set(k,(titles.get(k)||0)+1);
+   const ru=runOf(r);if(validName(ru))runs.set(ru,(runs.get(ru)||0)+1)}
+  const ranked=[...titles.entries()].sort((a,b)=>b[1]-a[1]||(runs.get(b[0])||0)-(runs.get(a[0])||0)||a[0].localeCompare(b[0],'es')).slice(0,10);
+  const maxT=ranked.length?ranked[0][1]:1,maxAll=Math.max(1,...ranked.map(([k,v])=>v+(runs.get(k)||0)));
+  $('#pal-evo-counter').innerHTML=`Edición ${upto} <span class="of">de ${rows.length}</span>`;
+  const last=part[part.length-1];
+  $('#pal-evo-season').textContent=last?`Temporada ${last.season}`:'Antes de empezar';
+  $('#pal-evo-champ').innerHTML=last?`Campeón: <b>${esc(keyOf(last)||'—')}</b>`:'Pulsa Play para ver la historia avanzar';
+  race.style.height=(ranked.length?ranked.length*42:64)+'px';
+  if(!ranked.length){race.innerHTML='<div class="race-empty">Aún no hay campeones… dale al Play ▶</div>';rowEls.clear()}
+  else{if(race.querySelector('.race-empty'))race.innerHTML='';
+   const seen=new Set();
+   ranked.forEach(([k,v],i)=>{seen.add(k);let el=rowEls.get(k);
+    if(!el){el=document.createElement('div');el.className='race-row';el.dataset.entity=k;
+     el.innerHTML=`<span class="race-pos"></span><span class="race-name">${crankMode==='teams'?badgeImg(k):''}<span class="clickable" data-entity="${esc(k)}">${esc(k)}</span></span><span class="race-track"><span class="race-bar"></span><span class="race-run"></span></span><span class="race-num"></span>`;
+     el.querySelector('.race-bar').style.background=colorOf[k]||PALETTE[0];
+     race.appendChild(el);rowEls.set(k,el);bindEntities(el);
+     el.style.transform=`translateY(${i*42+14}px)`;el.style.opacity='0';
+     requestAnimationFrame(()=>{el.style.opacity='1'})}
+    el.classList.toggle('first',i===0);
+    el.style.transform=`translateY(${i*42}px)`;
+    el.querySelector('.race-pos').textContent=i+1;
+    el.querySelector('.race-bar').style.width=(v/maxAll*100)+'%';
+    el.querySelector('.race-run').style.width=((runs.get(k)||0)/maxAll*100)+'%';
+    el.querySelector('.race-num').innerHTML=`${v} <small>· ${runs.get(k)||0} sub.</small>`});
+   for(const[k,el]of rowEls)if(!seen.has(k)){el.style.opacity='0';const e=el;setTimeout(()=>e.remove(),380);rowEls.delete(k)}}
+  const series=top5.map(name=>{let acc=0;return{name,data:part.map(r=>acc+=keyOf(r)===name?1:0)}});
+  $('#pal-evo-chart').innerHTML=part.length?lineChart(series,part.map(r=>'T'+r.season),`Títulos acumulados (top 5 histórico) hasta la edición ${upto}`):'';
+  playBtn.textContent=evoTimer?'⏸ Pausar':(upto>=rows.length?'↺ Volver a ver':'▶ Play')}
+ function stop(){if(evoTimer){clearInterval(evoTimer);evoTimer=null}draw(current)}
+ function play(){if(evoTimer){stop();return}
+  let i=current>=rows.length?0:current;draw(i);
+  playBtn.textContent='⏸ Pausar';
+  evoTimer=setInterval(()=>{i++;draw(i);
+   if(i>=rows.length){clearInterval(evoTimer);evoTimer=null;draw(rows.length)}},speed)}
+ playBtn.onclick=play;
+ $('#pal-evo-reset').onclick=()=>{if(evoTimer){clearInterval(evoTimer);evoTimer=null}draw(0)};
+ range.oninput=e=>{if(evoTimer){clearInterval(evoTimer);evoTimer=null}draw(+e.target.value)};
+ $('#pal-evo-speeds').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  speed=+b.dataset.speed;
+  $('#pal-evo-speeds').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  if(evoTimer){clearInterval(evoTimer);evoTimer=null;play()}});
+ draw(rows.length)}
 function globalRankingData(){const limit=+$('#pal-grank-limit').value;
  const seasons=limit?new Set(allSeasons.slice(0,limit)):null;
  const exclF=$('#pal-excl-filiales').checked,exclFem=$('#pal-excl-femeninas').checked;
@@ -696,6 +833,25 @@ for(const id of ['#cara-a','#cara-b','#cara-comp','#cara-from','#cara-to'])$(id)
 $('#cara-swap').onclick=()=>{const a=$('#cara-a').value;$('#cara-a').value=$('#cara-b').value;$('#cara-b').value=a;renderCara()};
 
 fromHash();
+
+/* ---------- Buscadores con lupa y botón de limpiar ---------- */
+(function(){
+ const lupa='<svg class="lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>';
+ document.querySelectorAll('input[type="search"],input[type="text"]').forEach(inp=>{
+  if(inp.closest('.field'))return;
+  const wrap=document.createElement('span');wrap.className='field';
+  inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+  wrap.insertAdjacentHTML('afterbegin',lupa);
+  const clear=document.createElement('button');clear.type='button';clear.className='clear';
+  clear.textContent='✕';clear.title='Limpiar búsqueda';clear.setAttribute('aria-label','Limpiar búsqueda');
+  wrap.appendChild(clear);
+  const sync=()=>wrap.classList.toggle('has-value',!!inp.value);
+  inp.addEventListener('input',sync);sync();
+  clear.addEventListener('click',()=>{inp.value='';sync();
+   inp.dispatchEvent(new Event('input',{bubbles:true}));
+   inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+ });
+})();
 </script>
 </body>
 </html>
