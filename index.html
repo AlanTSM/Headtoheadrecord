@@ -4,325 +4,285 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>Historial de enfrentamientos</title>
+<title>Archivo Histórico de TSM</title>
 <style>
-:root{--bg:#0b1220;--card:#121a2b;--card2:#18223a;--line:#24304d;--tx:#e8edf7;--mut:#93a0bb;--a:#3b82f6;--b:#f43f5e;--d:#a3a3a3;--acc:#22d3ee;--r:14px}
+:root{--bg:#0b1220;--card:#121a2b;--card2:#18223a;--line:#24304d;--tx:#e8edf7;--mut:#93a0bb;--a:#3b82f6;--b:#f43f5e;--d:#a3a3a3;--acc:#22d3ee;--gold:#f5c542;--r:14px}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-header{padding:20px 16px 8px;max-width:1100px;margin:auto}
-h1{margin:0;font-size:clamp(1.4rem,4vw,2rem);letter-spacing:-.02em}
-h1 span{color:var(--acc)}
-.sub{color:var(--mut);margin:4px 0 0;font-size:.95rem}
-main{max-width:1100px;margin:auto;padding:8px 16px 40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
-.tabbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:.95rem;cursor:pointer}
-.tab[aria-pressed=true]{background:var(--acc);color:#05202a;border-color:var(--acc);font-weight:600}
-.reset{min-height:44px;margin-left:auto;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:.9rem;cursor:pointer;transition:.15s}
-.reset:hover{border-color:var(--acc);color:var(--acc)}
-.pick{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin-top:14px}
-.vs{font-weight:800;color:var(--mut);padding-bottom:12px;text-align:center}
-label{display:block;font-size:.8rem;color:var(--mut);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
-.combo{position:relative}
-.combo input{width:100%;min-height:48px;padding:0 44px 0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:16px}
-.combo input:focus,select:focus,.tab:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-.combo.a input{border-left:4px solid var(--a)}.combo.b input{border-left:4px solid var(--b)}
-.clr{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:1.3rem;cursor:pointer}
-.list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:min(55vh,360px);overflow:auto;background:#0f1726;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0008;display:none;-webkit-overflow-scrolling:touch}
-.list.open{display:block}
-.opt{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;cursor:pointer;border-bottom:1px solid #1b2540}
-.opt small{color:var(--mut)}
-.opt.hl,.opt:hover{background:var(--card2)}
-.swap{min-height:44px;min-width:44px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:1.1rem;cursor:pointer}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:14px}
-select{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:16px}
-.empty{color:var(--mut);text-align:center;padding:28px 8px}
-.sum{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
-.team{font-weight:700;font-size:clamp(1rem,3.2vw,1.35rem);word-break:break-word}
-.team.a{color:#93c5fd}.team.b{color:#fda4af;text-align:right}
-.played{text-align:center;color:var(--mut);font-size:.85rem}
-.played b{display:block;font-size:2rem;color:var(--tx);line-height:1}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.st{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
-.st b{display:block;font-size:1.7rem;line-height:1.1}
-.st span{color:var(--mut);font-size:.8rem}
-.st.a b{color:var(--a)}.st.b b{color:var(--b)}.st.d b{color:var(--d)}
-.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:14px;background:var(--line)}
-.bar i{display:block}
-.goals{display:flex;justify-content:space-between;color:var(--mut);margin-top:10px;font-size:.9rem;flex-wrap:wrap;gap:6px}
-.goals b{color:var(--tx)}
-.season{margin-top:18px}
-.season h3{margin:0 0 8px;font-size:.85rem;color:var(--acc);letter-spacing:.08em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.m{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card2);margin-bottom:8px;border-left:4px solid var(--d)}
-.m.wa{border-left-color:var(--a)}.m.wb{border-left-color:var(--b)}
-.m .h{text-align:right}.m .w{font-weight:700}
-.sc{font-weight:800;font-variant-numeric:tabular-nums;background:#0b1220;padding:4px 10px;border-radius:8px;white-space:nowrap}
-.meta{grid-column:1/-1;color:var(--mut);font-size:.82rem;display:flex;flex-wrap:wrap;gap:6px 10px}
-.tag{background:#2a2140;color:#d8b4fe;padding:1px 8px;border-radius:99px}
-.tag.s{background:#3b1d24;color:#fda4af}.tag.p{background:#132f3a;color:#67e8f9}
-footer{color:var(--mut);font-size:.8rem;max-width:1100px;margin:auto;padding:0 16px 30px}
-footer a{color:var(--acc)}
-.load{color:var(--mut)}
-
-/* ---- Scrollbars modernos ---- */
-html{scrollbar-width:thin;scrollbar-color:rgba(34,211,238,.55) transparent}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(147,160,187,.25);border-radius:99px}
-::-webkit-scrollbar-thumb:hover{background:rgba(34,211,238,.6)}
-.list{scrollbar-width:thin;scrollbar-color:rgba(34,211,238,.55) transparent}
-.list::-webkit-scrollbar{width:8px}
-.list::-webkit-scrollbar-track{background:transparent}
-.list::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(34,211,238,.7),rgba(59,130,246,.7));border-radius:99px}
-.list::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#22d3ee,#3b82f6)}
-select{scrollbar-width:thin;scrollbar-color:rgba(34,211,238,.55) transparent}
-select::-webkit-scrollbar{width:10px}
-select::-webkit-scrollbar-track{background:#0f1726;border-radius:8px}
-select::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(34,211,238,.7),rgba(59,130,246,.7));border-radius:8px}
-select::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#22d3ee,#3b82f6)}
-
-/* ---- Estadísticas globales ---- */
-.gstats{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:12px;font-size:.88rem;color:var(--mut)}
-.gstats b{color:var(--acc);font-weight:600}
-
-/* ---- Escudos ---- */
-.badge{width:22px;height:22px;object-fit:contain;flex:0 0 auto}
-.team .badge{width:24px;height:24px;vertical-align:-5px;margin:0 6px}
-.m .badge{width:18px;height:18px;vertical-align:-4px;margin:0 5px}
-
-/* ---- Clasificación ---- */
-.tablewrap{overflow-x:auto}
-.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
-.tbl th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-weight:600}
-.tbl td{padding:8px;border-bottom:1px solid #1b2540}
-.tbl tr:last-child td{border-bottom:0}
-.tbl .tn{display:flex;align-items:center;gap:8px;font-weight:600}
-.tbl .pts{font-weight:700;color:var(--acc)}
-
-/* ---- Checkbox circular "Ignorar sanciones" ---- */
-.chk{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:400;letter-spacing:.04em;color:var(--mut);cursor:pointer;text-transform:none;user-select:none;margin:0}
-.chk:hover{color:var(--tx)}
-.chk input[type=checkbox]{
-  appearance:none;-webkit-appearance:none;margin:0;
-  width:18px;height:18px;border-radius:50%;
-  border:2px solid var(--line);background:var(--card2);
-  cursor:pointer;position:relative;transition:.15s;flex:0 0 auto;
-}
-.chk input[type=checkbox]:hover{border-color:var(--acc)}
-.chk input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
-.chk input[type=checkbox]:checked::after{
-  content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:6px;height:6px;border-radius:50%;background:#05202a;
-}
-.chk input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-
-/* ---- Estadísticas avanzadas + gráfico ---- */
-.adv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.panel{background:var(--card2);border-radius:12px;padding:14px}
-.panel h4{margin:0 0 10px;font-size:.76rem;letter-spacing:.08em;color:var(--acc);text-transform:uppercase}
-.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem}
-.row:last-child{border-bottom:0}
-.row span:first-child{color:var(--mut)}
-.row b{color:var(--tx);text-align:right}
-.chartbox{max-width:270px;margin:0 auto}
-
-/* ---- Botones de scroll ---- */
-.scrolls{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:50}
-.scrolls button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--acc);font-size:1.1rem;cursor:pointer;box-shadow:0 6px 18px #0008;transition:.15s}
-.scrolls button:hover{border-color:var(--acc);transform:scale(1.08)}
-
-@media (max-width:640px){
- .pick{grid-template-columns:1fr;gap:8px}.vs{display:none}
- .swapw{display:flex;justify-content:center}
- .filters{grid-template-columns:1fr 1fr}.filters .fc{grid-column:1/-1}
- .stats{gap:6px}.st{padding:10px 4px}
- .m{grid-template-columns:1fr auto 1fr;padding:10px 8px;font-size:.92rem}
- .adv{grid-template-columns:1fr}
- .gstats{gap:14px;font-size:.82rem}
-}
+header{padding:20px 16px 4px;text-align:center}
+h1{margin:0;font-size:1.7rem;letter-spacing:.02em}
+.sub{color:var(--mut);margin:4px 0 0;font-size:.92rem}
+main{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.tab{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-pressed="true"]{background:linear-gradient(135deg,var(--a),var(--acc));color:#04121f;border-color:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.15rem}
+.card h3{margin:14px 0 8px;font-size:1rem;color:var(--acc)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--mut);flex:1 1 160px}
+select,input[type="search"],input[type="text"]{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;width:100%}
+button.act{background:linear-gradient(135deg,var(--a),var(--acc));color:#04121f;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+button.ghost{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--mut);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
+tr.champ td{background:rgba(245,197,66,.08)}
+.badge{width:22px;height:22px;object-fit:contain;vertical-align:-6px;margin-right:7px}
+.mut{color:var(--mut)} .small{font-size:.85rem}
+.scroll{overflow-x:auto}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem}
+.pill b{color:var(--acc)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}h1{font-size:1.4rem}th,td{padding:6px 5px}}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:10px 0}
+.vs .team{font-weight:700;font-size:1.05rem}
+.vs .big{width:64px;height:64px;object-fit:contain}
+.scorebar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:10px 0;font-size:.82rem;font-weight:700}
+.scorebar div{display:flex;align-items:center;justify-content:center;min-width:0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.tag{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.75rem;color:var(--mut);margin-left:6px}
+.err{color:#fda4af}.loading{color:var(--mut);padding:18px;text-align:center}
+details{margin:10px 0}summary{cursor:pointer;color:var(--acc);font-weight:600}
+footer{color:var(--mut);text-align:center;font-size:.82rem;padding:10px}
 </style>
 </head>
 <body>
 <header>
- <h1>Historial de <span>enfrentamientos</span></h1>
- <p class="sub">Enfrentamientos oficiales · Temporadas T1–T37</p>
- <div class="gstats">
-  <div>Partidos registrados: <b id="gMatches">—</b></div>
-  <div>Goles totales: <b id="gGoals">—</b></div>
-  <div>Goles por partido: <b id="gAvg">—</b></div>
- </div>
+<h1>Archivo Histórico de TSM</h1>
+<p class="sub">Palmarés, clasificaciones históricas y cara a cara de TuSoccerManager en una sola página.</p>
 </header>
 <main>
- <section class="card">
-  <div class="tabbar">
-   <div class="tabs" role="group" aria-label="Categoría" id="tabs"></div>
-   <button class="reset" id="reset" title="Reiniciar selección">↺ Reiniciar</button>
-  </div>
-  <div class="pick">
-   <div><label for="ia">Equipo 1</label><div class="combo a" id="ca"><input id="ia" autocomplete="off" placeholder="Buscar equipo…" role="combobox" aria-expanded="false"><button class="clr" aria-label="Borrar" data-c="a">×</button><div class="list" role="listbox"></div></div></div>
-   <div class="swapw"><button class="swap" id="swap" aria-label="Intercambiar equipos" title="Intercambiar">⇄</button></div>
-   <div><label for="ib">Equipo 2</label><div class="combo b" id="cb"><input id="ib" autocomplete="off" placeholder="Buscar rival…" role="combobox" aria-expanded="false"><button class="clr" aria-label="Borrar" data-c="b">×</button><div class="list" role="listbox"></div></div></div>
-  </div>
-  <div class="filters">
-   <div class="fc"><label for="fcomp">Competición</label><select id="fcomp"></select></div>
-   <div><label for="ffrom">Desde</label><select id="ffrom"></select></div>
-   <div><label for="fto">Hasta</label><select id="fto"></select></div>
-  </div>
- </section>
- <section class="card" id="out"><p class="empty load">Cargando base de datos…</p></section>
-</main>
-<footer>Datos: <a href="https://alantsm.github.io/Headtoheadrecorddb/results.txt">Headtoheadrecorddb</a>. Amistosos excluidos (a excepción del popular "Trofeo D.A. Maradona". Victoria/derrota según el resultado oficial: las sanciones por táctica T (3-0, solo desde T25; sin sanción si ambos usaron táctica T) cuentan para el ganador; los goles mostrados son los del partido jugado. Las eliminatorias decididas por penaltis cuentan como empate (se indica el resultado de la tanda). <br>La base de datos de resultados puede contener algún pequeño error, ya que la información se recopiló varias temporadas después.</footer>
-<div class="scrolls">
- <button id="toTop" aria-label="Ir arriba" title="Ir arriba">↑</button>
- <button id="toBottom" aria-label="Ir abajo" title="Ir abajo">↓</button>
+<nav class="tabs" role="tablist" aria-label="Secciones">
+<button class="tab" data-sec="palmares" aria-pressed="true">Palmarés</button>
+<button class="tab" data-sec="clasificaciones" aria-pressed="false">Clasificaciones históricas</button>
+<button class="tab" data-sec="cara" aria-pressed="false">Cara a cara</button>
+</nav>
+
+<section id="sec-palmares">
+<div class="card">
+<h2>Palmarés por competición</h2>
+<div class="controls">
+<label>Competición<select id="pal-comp"></select></label>
+<label>Buscar equipo o mánager<input type="search" id="pal-q" placeholder="Ej.: Liverpool, @Alan…"></label>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<div id="pal-out" class="loading">Cargando palmarés…</div>
+</div>
+<div class="grid2">
+<div class="card"><h2>Club / selección más laureado</h2><div id="pal-rank-teams" class="loading">…</div></div>
+<div class="card"><h2>Mánager más laureado</h2><div id="pal-rank-mgrs" class="loading">…</div></div>
+</div>
+<div class="card"><h2>Equipo y mánager del año</h2><div id="pal-year" class="loading">…</div>
+<details><summary>Período de cada temporada</summary><div id="pal-periods" class="small mut">…</div></details></div>
+</section>
+
+<section id="sec-clasificaciones" hidden>
+<div class="card">
+<h2>Clasificación histórica</h2>
+<div class="controls">
+<label>Temporada<select id="cla-season"></select></label>
+<label>Liga<select id="cla-league"></select></label>
+</div>
+<div id="cla-out" class="loading">Cargando clasificaciones…</div>
+</div>
+<div class="card">
+<h2>Historial de un equipo en liga</h2>
+<div class="controls">
+<label>Equipo<input type="text" id="cla-team" list="cla-teams" placeholder="Escribe un equipo…"><datalist id="cla-teams"></datalist></label>
+<button class="act" id="cla-team-btn" type="button">Ver historial</button>
+</div>
+<div id="cla-team-out"><p class="mut small">Elige un equipo para ver todas sus clasificaciones de liga temporada a temporada.</p></div>
+</div>
+</section>
+
+<section id="sec-cara" hidden>
+<div class="card">
+<h2>Cara a cara</h2>
+<div class="pills" id="cara-cats"></div>
+<div class="controls">
+<label>Equipo 1<input type="text" id="cara-a" list="cara-teams" placeholder="Equipo 1"></label>
+<button class="ghost" id="cara-swap" type="button" title="Intercambiar">⇄</button>
+<label>Equipo 2<input type="text" id="cara-b" list="cara-teams" placeholder="Equipo 2"></label>
+<datalist id="cara-teams"></datalist>
+</div>
+<div class="controls" style="margin-top:10px">
+<label>Competición<select id="cara-comp"><option value="">Todas</option></select></label>
+<label>Desde<select id="cara-from"><option value="">Primera</option></select></label>
+<label>Hasta<select id="cara-to"><option value="">Última</option></select></label>
+</div>
+<div id="cara-out" class="loading">Cargando resultados históricos…</div>
+</div>
+</section>
+</main>
+<footer>Archivo Histórico de TSM · Datos en vivo de las bases históricas del foro · Versión de prueba</footer>
+
 <script>
-const DB='https://alantsm.github.io/Headtoheadrecorddb/results.txt';
-const BADGE_DB='https://www.tusoccermanager.com/h63-teambadgedb-html';
-const DEFAULT_BADGE='https://2img.net/i.imgur.com/nAf88hk.png';
-const CATS=[['CLUBES','Clubes'],['SELECCIONES','Selecciones'],['FILIALES','Filiales'],['FEMENINO','Femenino']];
-let data={},cat='CLUBES',sel={a:'',b:''},teamBadges={},badgeNorm={},chartInstance=null,lastPair='',ignoreSanc=false;
+'use strict';
 const $=s=>document.querySelector(s);
-const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function badgeFor(t){return teamBadges[t]||badgeNorm[norm(t)]||DEFAULT_BADGE}
-function parseLine(l){const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch=='"'){if(l[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){o.push(c);c=''}else c+=ch}o.push(c);return o}
-function parse(t){let sec=null;for(const l of t.split('\n')){if(!l||l[0]=='#'&&l[1]!='#')continue;if(l.startsWith('## ')){sec=l.slice(3).split(' (')[0];data[sec]={rows:[],teams:new Map()};continue}if(!sec||l.startsWith('Temporada,'))continue;const f=parseLine(l);if(f.length<7)continue;const r={s:+f[0].slice(1),c:f[1],r:f[2],h:f[3],hg:+f[4],ag:+f[5],a:f[6],n:f[7]||''};const sx=r.n.match(/oficial (\d+)-(\d+)/);r.oh=sx?+sx[1]:r.hg;r.oa=sx?+sx[2]:r.ag;data[sec].rows.push(r);for(const t of[r.h,r.a])data[sec].teams.set(t,(data[sec].teams.get(t)||0)+1)}}
-function tabs(){$('#tabs').innerHTML=CATS.filter(c=>data[c[0]]).map(([k,n])=>`<button class="tab" aria-pressed="${k==cat}" data-k="${k}">${n} <small>(${data[k].teams.size})</small></button>`).join('');}
-$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;cat=b.dataset.k;sel={a:'',b:''};$('#ia').value=$('#ib').value='';lastPair='';tabs();render()};
-$('#reset').onclick=()=>{sel={a:'',b:''};$('#ia').value='';$('#ib').value='';lastPair='';$('#fcomp').value='';render()};
-function opponents(t){const m=new Map();for(const r of data[cat].rows){if(r.h==t)m.set(r.a,(m.get(r.a)||0)+1);else if(r.a==t)m.set(r.h,(m.get(r.h)||0)+1)}return m}
-function setupCombo(k){const box=$('#c'+k),inp=box.querySelector('input'),list=box.querySelector('.list');let hl=-1,items=[];
- function show(){const other=sel[k=='a'?'b':'a'];const src=other?opponents(other):data[cat].teams;const q=norm(inp.value.trim());
-  items=[...src.entries()].filter(([t])=>t!=other&&(!q||norm(t).includes(q))).sort((x,y)=>q?(norm(x[0]).startsWith(q)?-1:0)-(norm(y[0]).startsWith(q)?-1:0)||x[0].localeCompare(y[0],'es'):x[0].localeCompare(y[0],'es')).slice(0,150);
-  list.innerHTML=items.length?items.map(([t,n],i)=>`<div class="opt${i==hl?' hl':''}" role="option" data-i="${i}"><span>${esc(t)}</span><small>${n} ${other?'vs':'PJ'}</small></div>`).join(''):'<div class="opt"><small>Sin resultados</small></div>';
-  list.classList.add('open');inp.setAttribute('aria-expanded','true')}
- function pick(t){sel[k]=t;inp.value=t;close();render()}
- function close(){list.classList.remove('open');inp.setAttribute('aria-expanded','false');hl=-1}
- inp.addEventListener('focus',()=>{inp.select();show()});inp.addEventListener('input',()=>{hl=-1;show()});
- inp.addEventListener('keydown',e=>{if(e.key=='ArrowDown'){hl=Math.min(hl+1,items.length-1);show();e.preventDefault()}else if(e.key=='ArrowUp'){hl=Math.max(hl-1,0);show();e.preventDefault()}else if(e.key=='Enter'){if(items[hl<0?0:hl])pick(items[hl<0?0:hl][0]);e.preventDefault()}else if(e.key=='Escape')close()});
- list.addEventListener('mousedown',e=>e.preventDefault());
- list.addEventListener('click',e=>{const o=e.target.closest('.opt[data-i]');if(o)pick(items[+o.dataset.i][0])});
- inp.addEventListener('blur',()=>{setTimeout(close,120);if(inp.value!=sel[k])inp.value=sel[k]});
- box.querySelector('.clr').onclick=()=>{sel[k]='';inp.value='';render();inp.focus()};}
-$('#swap').onclick=()=>{sel={a:sel.b,b:sel.a};$('#ia').value=sel.a;$('#ib').value=sel.b;render()};
-for(const id of['#fcomp','#ffrom','#fto'])$(id).onchange=()=>render(true);
-function matches(){return data[cat].rows.filter(r=>(r.h==sel.a&&r.a==sel.b)||(r.h==sel.b&&r.a==sel.a))}
-function fillFilters(ms){const comps=[...new Set(ms.map(r=>r.c))].sort((a,b)=>a.localeCompare(b,'es'));const ss=[...new Set(ms.map(r=>r.s))].sort((a,b)=>a-b);
- const pc=$('#fcomp').value,pf=$('#ffrom').value,pt=$('#fto').value;
- $('#fcomp').innerHTML='<option value="">Todas</option>'+comps.map(c=>`<option>${esc(c)}</option>`).join('');
- $('#ffrom').innerHTML=ss.map(s=>`<option value="${s}">T${s}</option>`).join('');$('#fto').innerHTML=$('#ffrom').innerHTML;
- if(comps.includes(pc))$('#fcomp').value=pc;$('#ffrom').value=ss.includes(+pf)?pf:ss[0]??'';$('#fto').value=ss.includes(+pt)?pt:ss[ss.length-1]??'';}
-function updateGlobalStats(){let n=0,g=0;for(const k in data)for(const r of data[k].rows){n++;g+=r.hg+r.ag}
- $('#gMatches').textContent=n.toLocaleString('es-ES');$('#gGoals').textContent=g.toLocaleString('es-ES');$('#gAvg').textContent=n?(g/n).toFixed(2):'0.00';}
-function drawChart(wa,d,wb,A,B){const c=document.getElementById('chart');if(!c||typeof Chart==='undefined')return;
- if(chartInstance){chartInstance.destroy();chartInstance=null}
- chartInstance=new Chart(c,{type:'doughnut',data:{labels:[A,'Empates',B],datasets:[{data:[wa,d,wb],backgroundColor:['#3b82f6','#a3a3a3','#f43f5e'],borderColor:'#18223a',borderWidth:2}]},
-  options:{responsive:true,maintainAspectRatio:true,cutout:'58%',plugins:{legend:{position:'bottom',labels:{color:'#e8edf7',font:{family:'system-ui',size:11},padding:10,boxWidth:12}}}}})}
-function render(fromFilter){const out=$('#out');
- if(!sel.a||!sel.b){$('#fcomp').innerHTML='<option>Todas</option>';$('#ffrom').innerHTML=$('#fto').innerHTML='<option>—</option>';
-  out.innerHTML=`<p class="empty">Elige dos ${cat=='SELECCIONES'?'selecciones':'equipos'} para ver su historial.<br><small>Al elegir el primero, el segundo selector solo muestra rivales con los que se ha enfrentado.</small></p>`;
-  if(chartInstance){chartInstance.destroy();chartInstance=null}return}
- let ms=matches();const pair=sel.a+'|'+sel.b+'|'+cat;if(!fromFilter){if(pair!=lastPair){$('#fcomp').value='';$('#ffrom').value='';$('#fto').value=''}fillFilters(ms)}lastPair=pair;
- const fc=$('#fcomp').value,f1=+$('#ffrom').value||0,f2=+$('#fto').value||99;
- /* Orden: temporada descendente (más recientes primero) manteniendo orden original dentro de cada temporada */
- ms=ms.filter(r=>(!fc||r.c==fc)&&r.s>=f1&&r.s<=f2).sort((x,y)=>y.s-x.s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const FORO='https://www.tusoccermanager.com/';
+let badges={},badgeNorm={};
+function badgeImg(team,cls){const u=badges[team]||badgeNorm[norm(team)];return u?`<img class="${cls||'badge'}" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:''}
+async function fetchText(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(url+' → '+r.status);return r.text()}
+function preText(html){const m=html.match(/<pre[^>]*>([\s\S]*?)<\/pre>/i);const raw=m?m[1]:html;const d=document.createElement('textarea');d.innerHTML=raw.replace(/<[^>]+>/g,'');return d.value}
+async function loadBadges(){try{const h=await fetchText(FORO+'h63-teambadgedb-html');const t=preText(h);
+ for(const line of t.split('\n')){const m=line.trim().match(/^(.+?):\s*(https?:\/\/\S+)$/);if(m){badges[m[1].trim()]=m[2];badgeNorm[norm(m[1])]=m[2]}}}catch(e){}}
+function fail(el,e){el.innerHTML=`<p class="err">No se pudieron cargar los datos (${esc(e.message)}). Recarga la página para reintentarlo.</p>`}
 
- const A=sel.a,B=sel.b;
- let wa=0,wb=0,d=0,ga=0,gb=0;
- const stA={pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0},stB={pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0};
- const freq=new Map();let maxTot=-1,mostGoals='—',bigA=0,bigATxt='—',bigB=0,bigBTxt='—';
- for(const r of ms){
-  const ah=r.h==A;
-  const aG=ah?r.hg:r.ag, bG=ah?r.ag:r.hg;      // goles del campo
-  const oa=ah?r.oh:r.oa, ob=ah?r.oa:r.oh;      // resultado oficial
-  ga+=aG;gb+=bG;
-  /* Si ignoreSanc, se usa el resultado del campo (aG/bG); si no, el oficial (oa/ob) */
-  const v1=ignoreSanc?aG:oa, v2=ignoreSanc?bG:ob;
-  r.res=v1>v2?'a':v1<v2?'b':'d';
-  if(r.res=='a'){wa++;stA.g++;stA.pts+=3;stB.p++}else if(r.res=='b'){wb++;stB.g++;stB.pts+=3;stA.p++}else{d++;stA.e++;stB.e++;stA.pts++;stB.pts++}
-  stA.pj++;stB.pj++;stA.gf+=aG;stA.gc+=bG;stB.gf+=bG;stB.gc+=aG;
-  const tot=r.hg+r.ag;if(tot>maxTot){maxTot=tot;mostGoals=`${r.hg}-${r.ag} · T${r.s}`}
-  const key=`${aG}-${bG}`;freq.set(key,(freq.get(key)||0)+1);
-  if(aG-bG>bigA){bigA=aG-bG;bigATxt=`${aG}-${bG} · T${r.s}`}
-  if(bG-aG>bigB){bigB=bG-aG;bigBTxt=`${bG}-${aG} · T${r.s}`}}
- let freqTxt='—',freqMax=0;for(const[k,v]of freq)if(v>freqMax){freqMax=v;freqTxt=`${k} (${v}×)`}
-
- const n=ms.length,p=x=>n?(x/n*100).toFixed(1):0;
- let h=`<div class="sum">
-  <div class="team a"><img class="badge" src="${badgeFor(A)}" alt="" onerror="this.style.visibility='hidden'">${esc(A)}</div>
-  <div class="played"><b>${n}</b>partidos</div>
-  <div class="team b">${esc(B)}<img class="badge" src="${badgeFor(B)}" alt="" onerror="this.style.visibility='hidden'"></div>
- </div>
- <div class="stats"><div class="st a"><b>${wa}</b><span>Victorias</span></div><div class="st d"><b>${d}</b><span>Empates</span></div><div class="st b"><b>${wb}</b><span>Victorias</span></div></div>
- <div class="bar" aria-hidden="true"><i style="width:${p(wa)}%;background:var(--a)"></i><i style="width:${p(d)}%;background:var(--d)"></i><i style="width:${p(wb)}%;background:var(--b)"></i></div>
- <div class="goals"><span>Goles: <b>${ga}</b></span><span>${n?((ga+gb)/n).toFixed(2):0} goles/partido</span><span>Goles: <b>${gb}</b></span></div>`;
-
- if(!n){h+='<p class="empty">No hay partidos con estos filtros.</p>';out.innerHTML=h;if(chartInstance){chartInstance.destroy();chartInstance=null}return}
-
- const rows=[[A,stA],[B,stB]].sort((x,y)=>y[1].pts-x[1].pts||((y[1].gf-y[1].gc)-(x[1].gf-x[1].gc))||(y[1].gf-x[1].gf));
- h+=`<div class="season"><h3>CLASIFICACIÓN ENTRE AMBOS <label class="chk" title="Contar solo el resultado del campo (ignorar sanciones)"><input type="checkbox" id="ignoreSanc" ${ignoreSanc?'checked':''}><span>Ignorar sanciones</span></label></h3><div class="tablewrap"><table class="tbl">
-  <thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr></thead>
-  <tbody>${rows.map(([t,s],i)=>{const dg=s.gf-s.gc;return `<tr>
-   <td>${i+1}</td>
-   <td><div class="tn"><img class="badge" src="${badgeFor(t)}" alt="" onerror="this.style.visibility='hidden'">${esc(t)}</div></td>
-   <td>${s.pj}</td><td>${s.g}</td><td>${s.e}</td><td>${s.p}</td><td>${s.gf}</td><td>${s.gc}</td><td>${dg>0?'+':''}${dg}</td><td class="pts">${s.pts}</td></tr>`}).join('')}</tbody>
- </table></div></div>`;
-
- h+=`<div class="adv">
-  <div class="panel"><h4>Estadísticas avanzadas</h4>
-   <div class="row"><span>Partido con más goles</span><b>${mostGoals}</b></div>
-   <div class="row"><span>Resultado más repetido</span><b>${freqTxt}</b></div>
-   <div class="row"><span>Mayor goleada de ${esc(A)}</span><b>${bigATxt}</b></div>
-   <div class="row"><span>Mayor goleada de ${esc(B)}</span><b>${bigBTxt}</b></div>
-   <div class="row"><span>Goles por partido</span><b>${((ga+gb)/n).toFixed(2)}</b></div>
-  </div>
-  <div class="panel"><h4>Distribución de resultados</h4><div class="chartbox"><canvas id="chart"></canvas></div></div>
- </div>`;
-
- let cur=null;
- for(const r of ms){
-  if(r.s!==cur){if(cur!==null)h+='</div>';cur=r.s;h+=`<div class="season"><h3>TEMPORADA ${r.s}</h3>`}
-  const wh=r.oh>r.oa,wa_=r.oa>r.oh;const cls=r.res=='a'?'wa':r.res=='b'?'wb':'';
-  const tags=r.n?r.n.split(';').map(t=>t.trim()).filter(Boolean).map(t=>`<span class="tag ${/sanci/.test(t)?'s':/penal/.test(t)?'p':''}">${esc(t)}</span>`).join(''):'';
-  h+=`<div class="m ${cls}">
-   <div class="h ${wh?'w':''}">${esc(r.h)}<img class="badge" src="${badgeFor(r.h)}" alt="" onerror="this.style.visibility='hidden'"></div>
-   <div class="sc">${r.hg} – ${r.ag}</div>
-   <div class="${wa_?'w':''}"><img class="badge" src="${badgeFor(r.a)}" alt="" onerror="this.style.visibility='hidden'">${esc(r.a)}</div>
-   <div class="meta"><span>${esc(r.c)}</span><span>· ${esc(r.r)}</span>${tags}</div>
-  </div>`}
- if(cur!==null)h+='</div>';
- out.innerHTML=h;
- drawChart(wa,d,wb,A,B)}
-
-/* Delegación: cambio en el checkbox "Ignorar sanciones" */
-$('#out').addEventListener('change',e=>{
- if(e.target && e.target.id==='ignoreSanc'){
-  ignoreSanc=e.target.checked;
-  render(true);
- }
+/* ---------- Pestañas ---------- */
+const loaded={};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ for(const s of ['palmares','clasificaciones','cara']) $('#sec-'+s).hidden=s!==b.dataset.sec;
+ initSection(b.dataset.sec);
 });
+function initSection(s){if(loaded[s])return;loaded[s]=true;
+ if(s==='palmares')loadPalmares();else if(s==='clasificaciones')loadClasificaciones();else loadCara();}
 
-/* Botones de scroll */
-$('#toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
-$('#toBottom').onclick=()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+/* ---------- Palmarés (h157 + h116 + h115) ---------- */
+let honours=[];
+function parseHonours(t){const comps=[];let cur=null;
+ for(const line of t.split('\n')){const l=line.replace(/\r$/,'');
+  if(/^\*+$/.test(l.trim())){if(cur&&cur.rows.length){comps.push(cur);cur={name:'',editions:0,rows:[]}}else if(!cur)cur={name:'',editions:0,rows:[]};continue}
+  if(!cur)continue;
+  if(!cur.name&&l.trim()){cur.name=l.trim();continue}
+  const ed=l.match(/Ediciones disputadas:\s*(\d+)/);if(ed){cur.editions=+ed[1];continue}
+  if(/^\[b\]/.test(l)||/^=+$/.test(l.trim())||!l.trim())continue;
+  const f=l.split('\t').map(x=>x.trim()).filter(Boolean);
+  if(f.length>=3){const sm=f[0].match(/^(\d+)\s*(?:\((\d+)\))?\s*(.*)$/);
+   if(sm){const champ=(sm[3]||'')||f[1];const rest=sm[3]?f.slice(1):f.slice(2);
+    cur.rows.push({season:+sm[1],edition:sm[2]?+sm[2]:null,champ,runner:rest[0]||'',mgrChamp:rest[1]||'',mgrRunner:rest[2]||''})}}}
+ if(cur&&cur.name)comps.push(cur);return comps.filter(c=>c.rows.length)}
+async function loadPalmares(){try{
+ await loadBadges();
+ const [h157,h116,h115]=await Promise.all([fetchText(FORO+'h157-alltimehonoursdb-html'),fetchText(FORO+'h116-teamandmanageroftheyear-html'),fetchText(FORO+'h115-seasonbyseason-html')]);
+ honours=parseHonours(preText(h157));
+ $('#pal-comp').innerHTML=honours.map((c,i)=>`<option value="${i}">${esc(c.name)} (${c.editions||c.rows.length})</option>`).join('');
+ renderPalmares();renderRankings();
+ const years=preText(h116).split('\n').filter(l=>l.trim()).map(l=>l.split(':').map(x=>x.trim()));
+ $('#pal-year').innerHTML='<div class="scroll"><table><tr><th>Temporada</th><th>Equipo del año</th><th>Mánager del año</th></tr>'+
+  years.map(y=>{const p=(y[1]||'').split('/').map(x=>x.trim());return `<tr><td>${esc(y[0])}</td><td>${badgeImg(p[0])}${esc(p[0]||'')}</td><td>${esc(p[1]||'')}</td></tr>`}).join('')+'</table></div>';
+ $('#pal-periods').innerHTML=preText(h115).split('\n').filter(l=>l.trim()).map(l=>esc(l)).join('<br>');
+}catch(e){fail($('#pal-out'),e)}}
+function renderPalmares(){const c=honours[+$('#pal-comp').value||0];if(!c)return;
+ const q=norm($('#pal-q').value);
+ const rows=c.rows.filter(r=>!q||norm(r.champ+' '+r.runner+' '+r.mgrChamp+' '+r.mgrRunner).includes(q));
+ $('#pal-out').className='';
+ $('#pal-out').innerHTML=`<p class="mut small">${esc(c.name)} · ${c.editions||c.rows.length} ediciones disputadas${q?` · ${rows.length} con «${esc($('#pal-q').value)}»`:''}</p>
+ <div class="scroll"><table><tr><th class="n">Temp.</th><th>Campeón</th><th>Subcampeón</th><th>Mánager camp.</th><th>Mánager sub.</th></tr>
+ ${rows.slice().reverse().map(r=>`<tr><td class="n">T${r.season}${r.edition?' ('+r.edition+'ª)':''}</td><td>${badgeImg(r.champ)}<b>${esc(r.champ)}</b></td><td>${badgeImg(r.runner)}${esc(r.runner)}</td><td>${esc(r.mgrChamp)}</td><td>${esc(r.mgrRunner)}</td></tr>`).join('')}
+ </table></div>`}
+function renderRankings(){const teams=new Map(),mgrs=new Map();
+ const add=(m,k,sub)=>{if(!k)return;const e=m.get(k)||{t:0,s:0};sub?e.s++:e.t++;m.set(k,e)};
+ for(const c of honours)for(const r of c.rows){add(teams,r.champ);add(teams,r.runner,true);
+  add(mgrs,r.mgrChamp.replace(/^@/,'').replace(/^"|"$/g,''));add(mgrs,r.mgrRunner.replace(/^@/,'').replace(/^"|"$/g,''),true)}
+ const top=m=>[...m.entries()].filter(([k])=>k&&!/^(S\.M\.|No se|Ningún)/.test(k)).sort((a,b)=>b[1].t-a[1].t||b[1].s-a[1].s).slice(0,15);
+ const tbl=(rows,img)=>'<div class="scroll"><table><tr><th class="n">#</th><th>Nombre</th><th class="n">Títulos</th><th class="n">Subcamp.</th></tr>'+
+  rows.map(([k,v],i)=>`<tr${i===0?' class="champ"':''}><td class="n">${i+1}</td><td>${img?badgeImg(k):''}${esc(k)}</td><td class="n"><b>${v.t}</b></td><td class="n">${v.s}</td></tr>`).join('')+'</table></div>';
+ $('#pal-rank-teams').innerHTML=tbl(top(teams),true);
+ $('#pal-rank-mgrs').innerHTML=tbl(top(mgrs),false);}
+$('#pal-comp').onchange=renderPalmares;$('#pal-q').oninput=renderPalmares;
 
-/* Escudos */
-fetch(BADGE_DB).then(r=>r.ok?r.text():'').then(html=>{
- if(!html)return;
- const doc=new DOMParser().parseFromString(html,'text/html');
- doc.querySelectorAll('#shields-list li').forEach(li=>{
-  const m=li.textContent.trim().match(/^(.+?):\s*(.+)$/);
-  if(m){const name=m[1].trim(),url=m[2].trim();teamBadges[name]=url;badgeNorm[norm(name)]=url}});
- if(sel.a||sel.b)render();
-}).catch(()=>{});
+/* ---------- Clasificaciones históricas (h133) ---------- */
+let tables=[];
+function parseTables(t){const out=[];let cur=null;
+ for(const line of t.split('\n')){const l=line.replace(/\r$/,'');
+  const h=l.match(/^TEMPORADA\s+(\d+)\s*\((.+)\)\s*$/);
+  if(h){cur={season:+h[1],league:h[2].trim(),rows:[]};out.push(cur);continue}
+  if(!cur||/^POS\b/.test(l)||!l.trim())continue;
+  const f=l.split('\t').map(x=>x.trim()).filter(Boolean);
+  if(f.length>=9&&/^\d+$/.test(f[0]))cur.rows.push({pos:+f[0],team:f[1],pj:+f[2],g:+f[3],e:+f[4],p:+f[5],gf:+f[6],gc:+f[7],dif:f[8],pts:+f[9]})}
+ return out.filter(x=>x.rows.length)}
+async function loadClasificaciones(){try{
+ await loadBadges();
+ tables=parseTables(preText(await fetchText(FORO+'h133-alltimetablesdb-html')));
+ const seasons=[...new Set(tables.map(t=>t.season))].sort((a,b)=>b-a);
+ $('#cla-season').innerHTML=seasons.map(s=>`<option value="${s}">Temporada ${s}</option>`).join('');
+ fillLeagues();
+ const teams=[...new Set(tables.flatMap(t=>t.rows.map(r=>r.team)))].sort((a,b)=>a.localeCompare(b,'es'));
+ $('#cla-teams').innerHTML=teams.map(t=>`<option value="${esc(t)}">`).join('');
+}catch(e){fail($('#cla-out'),e)}}
+function fillLeagues(){const s=+$('#cla-season').value;
+ const leagues=tables.filter(t=>t.season===s).map(t=>t.league);
+ $('#cla-league').innerHTML=leagues.map(l=>`<option>${esc(l)}</option>`).join('');
+ renderTable()}
+function renderTable(){const s=+$('#cla-season').value,l=$('#cla-league').value;
+ const t=tables.find(x=>x.season===s&&x.league===l);if(!t)return;
+ $('#cla-out').className='';
+ $('#cla-out').innerHTML=`<p class="mut small">Temporada ${s} · ${esc(l)} · ${t.rows.length} equipos</p>
+ <div class="scroll"><table><tr><th class="n">Pos</th><th>Equipo</th><th class="n">PJ</th><th class="n">G</th><th class="n">E</th><th class="n">P</th><th class="n">GF</th><th class="n">GC</th><th class="n">Dif</th><th class="n">Pts</th></tr>
+ ${t.rows.map(r=>`<tr${r.pos===1?' class="champ"':''}><td class="n">${r.pos}</td><td>${badgeImg(r.team)}${r.pos===1?'<b>'+esc(r.team)+'</b>':esc(r.team)}</td><td class="n">${r.pj}</td><td class="n">${r.g}</td><td class="n">${r.e}</td><td class="n">${r.p}</td><td class="n">${r.gf}</td><td class="n">${r.gc}</td><td class="n">${esc(r.dif)}</td><td class="n"><b>${r.pts}</b></td></tr>`).join('')}
+ </table></div>`}
+$('#cla-season').onchange=fillLeagues;$('#cla-league').onchange=renderTable;
+$('#cla-team-btn').onclick=()=>{const q=norm($('#cla-team').value);if(!q)return;
+ const hits=[];for(const t of tables)for(const r of t.rows)if(norm(r.team)===q)hits.push({s:t.season,l:t.league,...r});
+ hits.sort((a,b)=>b.s-a.s);
+ if(!hits.length){$('#cla-team-out').innerHTML='<p class="err">Equipo no encontrado en las clasificaciones históricas. Elige uno de la lista.</p>';return}
+ const titles=hits.filter(h=>h.pos===1).length;
+ $('#cla-team-out').innerHTML=`<p class="mut small">${badgeImg(hits[0].team)}<b>${esc(hits[0].team)}</b> · ${hits.length} temporadas de liga · ${titles} título(s) de liga</p>
+ <div class="scroll"><table><tr><th class="n">Temp.</th><th>Liga</th><th class="n">Pos</th><th class="n">PJ</th><th class="n">G-E-P</th><th class="n">GF-GC</th><th class="n">Pts</th></tr>
+ ${hits.map(h=>`<tr${h.pos===1?' class="champ"':''}><td class="n">T${h.s}</td><td>${esc(h.l)}</td><td class="n">${h.pos}</td><td class="n">${h.pj}</td><td class="n">${h.g}-${h.e}-${h.p}</td><td class="n">${h.gf}-${h.gc}</td><td class="n"><b>${h.pts}</b></td></tr>`).join('')}
+ </table></div>`};
 
-/* Datos */
-fetch(DB).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{parse(t);tabs();updateGlobalStats();setupCombo('a');setupCombo('b');
- const u=new URLSearchParams(location.search);if(u.get('cat')&&data[u.get('cat')])cat=u.get('cat'),tabs();for(const k of['a','b'])if(u.get(k)&&data[cat].teams.has(u.get(k))){sel[k]=u.get(k);$('#i'+k).value=sel[k]}
- render()}).catch(e=>$('#out').innerHTML='<p class="empty">No se pudo cargar la base de datos ('+e+').</p>');
+/* ---------- Cara a cara (results.txt) ---------- */
+const CATS=[['CLUBES','Clubes'],['SELECCIONES','Selecciones'],['FILIALES','Filiales'],['FEMENINO','Femenino']];
+let caraData={},caraCat='CLUBES';
+function parseCsvLine(l){const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];
+ if(q){if(ch=='"'){if(l[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+ else if(ch=='"')q=true;else if(ch==','){o.push(c);c=''}else c+=ch}o.push(c);return o}
+function parseResults(t){let sec=null;const data={};
+ for(const l of t.split('\n')){if(!l||(l[0]=='#'&&l[1]!='#'))continue;
+  if(l.startsWith('## ')){sec=l.slice(3).split(' (')[0];data[sec]={rows:[],teams:new Map()};continue}
+  if(!sec||l.startsWith('Temporada,'))continue;const f=parseCsvLine(l);if(f.length<7)continue;
+  const r={s:+f[0].slice(1),c:f[1],r:f[2],h:f[3],hg:+f[4],ag:+f[5],a:f[6],n:f[7]||''};
+  data[sec].rows.push(r);for(const x of[r.h,r.a])data[sec].teams.set(x,(data[sec].teams.get(x)||0)+1)}
+ return data}
+async function loadCara(){try{
+ await loadBadges();
+ caraData=parseResults(await fetchText('https://alantsm.github.io/Headtoheadrecorddb/results.txt'));
+ renderCats();fillCaraTeams();renderCara();
+}catch(e){fail($('#cara-out'),e)}}
+function renderCats(){$('#cara-cats').innerHTML=CATS.filter(c=>caraData[c[0]]).map(([k,n])=>
+ `<button class="pill" data-k="${k}" style="cursor:pointer;${k===caraCat?'border-color:var(--acc);color:var(--acc)':''}">${n} <b>${caraData[k].teams.size}</b></button>`).join('');
+ document.querySelectorAll('#cara-cats .pill').forEach(b=>b.onclick=()=>{caraCat=b.dataset.k;renderCats();fillCaraTeams();renderCara()})}
+function fillCaraTeams(){const teams=[...caraData[caraCat].teams.keys()].sort((a,b)=>a.localeCompare(b,'es'));
+ $('#cara-teams').innerHTML=teams.map(t=>`<option value="${esc(t)}">`).join('')}
+function donut(wa,d,wb){const tot=wa+d+wb;if(!tot)return'';
+ const seg=(v,off,col)=>{const f=v/tot;return `<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${col}" stroke-width="7" stroke-dasharray="${f*100} ${100-f*100}" stroke-dashoffset="${25-off*100}"/>`};
+ return `<svg viewBox="0 0 42 42" width="150" height="150" role="img" aria-label="Victorias y empates">${seg(wa,0,'#3b82f6')}${seg(d,wa/tot,'#a3a3a3')}${seg(wb,(wa+d)/tot,'#f43f5e')}<text x="21" y="20" text-anchor="middle" fill="#e8edf7" font-size="7" font-weight="700">${tot}</text><text x="21" y="25.5" text-anchor="middle" fill="#93a0bb" font-size="3.4">partidos</text></svg>`}
+function renderCara(){const A=$('#cara-a').value.trim(),B=$('#cara-b').value.trim(),out=$('#cara-out');
+ const rows=caraData[caraCat]?caraData[caraCat].rows:[];
+ if(!A||!B){out.className='';out.innerHTML=`<p class="mut">Elige dos equipos para ver su historial de enfrentamientos. Base histórica: ${rows.length.toLocaleString('es-ES')} partidos en esta categoría.</p>`;return}
+ if(norm(A)===norm(B)){out.innerHTML='<p class="err">Elige dos equipos distintos.</p>';return}
+ let ms=rows.filter(r=>(norm(r.h)===norm(A)&&norm(r.a)===norm(B))||(norm(r.h)===norm(B)&&norm(r.a)===norm(A)));
+ const nameA=ms.length?(norm(ms[0].h)===norm(A)?ms[0].h:ms[0].a):A;
+ const nameB=ms.length?(norm(ms[0].h)===norm(B)?ms[0].h:ms[0].a):B;
+ const comps=[...new Set(ms.map(r=>r.c))].sort((a,b)=>a.localeCompare(b,'es'));
+ const seasons=[...new Set(ms.map(r=>r.s))].sort((a,b)=>a-b);
+ const keep=(id,opts,all)=>{const v=$(id).value;$(id).innerHTML=`<option value="">${all}</option>`+opts.map(o=>`<option${String(o)===v?' selected':''}>${esc(o)}</option>`).join('')};
+ keep('#cara-comp',comps,'Todas');keep('#cara-from',seasons.map(s=>'T'+s),'Primera');keep('#cara-to',seasons.map(s=>'T'+s),'Última');
+ const fc=$('#cara-comp').value,ff=$('#cara-from').value?+$('#cara-from').value.slice(1):0,ft=$('#cara-to').value?+$('#cara-to').value.slice(1):999;
+ ms=ms.filter(r=>(!fc||r.c===fc)&&r.s>=ff&&r.s<=ft).sort((x,y)=>y.s-x.s);
+ let wa=0,d=0,wb=0,gfa=0,gfb=0;
+ for(const r of ms){const aHome=norm(r.h)===norm(nameA);const ga=aHome?r.hg:r.ag,gb=aHome?r.ag:r.hg;gfa+=ga;gfb+=gb;
+  if(ga>gb)wa++;else if(ga<gb)wb++;else d++}
+ const n=ms.length,p=x=>n?(x/n*100).toFixed(1):'0.0';
+ out.className='';
+ out.innerHTML=`
+ <div class="vs"><div>${badgeImg(nameA,'big')}<div class="team" style="color:var(--a)">${esc(nameA)}</div></div>
+ <div>${donut(wa,d,wb)}</div>
+ <div>${badgeImg(nameB,'big')}<div class="team" style="color:var(--b)">${esc(nameB)}</div></div></div>
+ <div class="scorebar"><div style="background:var(--a);width:${p(wa)}%">${wa} (${p(wa)}%)</div><div style="background:var(--d);width:${p(d)}%">${d} empates</div><div style="background:var(--b);width:${p(wb)}%">${wb} (${p(wb)}%)</div></div>
+ <p class="mut small" style="text-align:center">Goles: ${esc(nameA)} ${gfa} · ${esc(nameB)} ${gfb}${n?` · Media ${( (gfa+gfb)/n ).toFixed(2)} goles/partido`:''}</p>
+ ${n?`<div class="scroll"><table><tr><th class="n">Temp.</th><th>Competición</th><th>Fase</th><th>Partido</th><th class="n">Resultado</th></tr>
+ ${ms.map(r=>`<tr><td class="n">T${r.s}</td><td>${esc(r.c)}</td><td>${esc(r.r)}</td><td>${badgeImg(r.h)}${esc(r.h)} – ${badgeImg(r.a)}${esc(r.a)}${r.n?`<span class="tag">${esc(r.n)}</span>`:''}</td><td class="n"><b>${r.hg}-${r.ag}</b></td></tr>`).join('')}
+ </table></div>`:'<p class="mut">Sin enfrentamientos con esos filtros.</p>'}`}
+for(const id of ['#cara-a','#cara-b','#cara-comp','#cara-from','#cara-to'])$(id).addEventListener('change',renderCara);
+$('#cara-swap').onclick=()=>{const a=$('#cara-a').value;$('#cara-a').value=$('#cara-b').value;$('#cara-b').value=a;renderCara()};
+
+initSection('palmares');
 </script>
 </body>
 </html>
