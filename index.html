@@ -126,6 +126,24 @@ input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit
  background:rgba(59,130,246,.16);color:#bcd2f2;font:inherit;font-size:15px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
 .field .clear:hover{background:rgba(244,63,94,.28);color:#fff}
 .field.has-value .clear{display:flex}
+/* ---------- Sugerencias propias en tiempo real (sin datalist del navegador) ---------- */
+.sugwrap{position:relative;display:block;width:100%}
+.suggest{position:absolute;z-index:60;left:0;right:0;top:calc(100% + 5px);max-height:min(52vh,340px);overflow:auto;
+ background:linear-gradient(180deg,#16223d,#101a30);border:1px solid #2e4470;border-radius:12px;
+ box-shadow:0 16px 38px rgba(0,0,0,.55),0 0 0 1px rgba(34,211,238,.08);display:none;padding:5px}
+.suggest.open{display:block}
+.sug-opt{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--tx);font-size:.95rem;line-height:1.25}
+.sug-opt .badge{margin:0;flex:none}
+.sug-opt .sug-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sug-opt .sug-meta{flex:none;color:#8fb6d9;font-size:.8rem;font-weight:700;background:rgba(59,130,246,.16);
+ border:1px solid rgba(96,165,250,.35);border-radius:999px;padding:1px 8px}
+.sug-opt.hl,.sug-opt:hover{background:linear-gradient(90deg,rgba(59,130,246,.32),rgba(34,211,238,.18));color:#fff}
+.sug-opt mark{background:transparent;color:var(--acc);font-weight:800}
+.sug-empty{padding:10px;color:var(--mut);font-size:.92rem}
+/* ---------- Iconos de trofeo por competición (SVG propio) ---------- */
+.trophy{width:27px;height:27px;vertical-align:-8px;margin-right:7px;flex:none}
+.ficha-comp{display:inline-flex;align-items:center;gap:2px}
+
 .controls label{font-weight:600;letter-spacing:.01em}
 button.act,button.ghost{min-height:46px;border-radius:12px;transition:filter .15s,transform .1s,border-color .15s}
 button.act:hover,button.ghost:hover{filter:brightness(1.14)}
@@ -244,7 +262,7 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:999px
 
 <div class="card" data-sub="ficha"><h2>Ficha de equipo o mánager</h2>
 <div class="controls">
-<label>Equipo o mánager<input type="text" id="pal-entity" list="pal-entities" placeholder="Ej.: Liverpool, VictorPro…"><datalist id="pal-entities"></datalist></label>
+<label>Equipo o mánager<input type="text" id="pal-entity" placeholder="Ej.: Liverpool, VictorPro…" autocomplete="off"></label>
 <button class="act" id="pal-entity-btn" type="button">Ver ficha</button>
 <button class="ghost" id="pal-copy" type="button">Copiar logros</button>
 </div>
@@ -253,8 +271,8 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:999px
 
 <div class="card" data-sub="comparador"><h2>Comparar equipos / mánagers</h2>
 <div class="controls">
-<label>Entidad 1<input type="text" id="pal-cmp-a" list="pal-entities" placeholder="Equipo o mánager 1"></label>
-<label>Entidad 2<input type="text" id="pal-cmp-b" list="pal-entities" placeholder="Equipo o mánager 2"></label>
+<label>Entidad 1<input type="text" id="pal-cmp-a" placeholder="Equipo o mánager 1" autocomplete="off"></label>
+<label>Entidad 2<input type="text" id="pal-cmp-b" placeholder="Equipo o mánager 2" autocomplete="off"></label>
 </div>
 <div class="mini">
 <button id="pal-cmp-btn">Comparar</button><button id="pal-cmp-random">Aleatorio</button><button id="pal-cmp-reset">Reiniciar</button>
@@ -293,7 +311,7 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:999px
 <div class="card" data-sub="historial">
 <h2>Historial de un equipo en liga</h2>
 <div class="controls">
-<label>Equipo<input type="text" id="cla-team" list="cla-teams" placeholder="Escribe un equipo…"><datalist id="cla-teams"></datalist></label>
+<label>Equipo<input type="text" id="cla-team" placeholder="Escribe un equipo…" autocomplete="off"></label>
 <button class="act" id="cla-team-btn" type="button">Ver historial</button>
 </div>
 <div id="cla-team-out"><p class="mut small">Elige un equipo para ver todas sus clasificaciones de liga temporada a temporada.</p></div>
@@ -305,10 +323,9 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:999px
 <h2>Cara a cara</h2>
 <div class="pills" id="cara-cats"></div>
 <div class="controls">
-<label>Equipo 1<input type="text" id="cara-a" list="cara-teams" placeholder="Equipo 1"></label>
+<label>Equipo 1<input type="text" id="cara-a" placeholder="Equipo 1" autocomplete="off"></label>
 <button class="ghost" id="cara-swap" type="button" title="Intercambiar">⇄</button>
-<label>Equipo 2<input type="text" id="cara-b" list="cara-teams" placeholder="Equipo 2"></label>
-<datalist id="cara-teams"></datalist>
+<label>Equipo 2<input type="text" id="cara-b" placeholder="Equipo 2" autocomplete="off"></label>
 </div>
 <div class="controls" style="margin-top:10px">
 <label>Competición<select id="cara-comp"><option value="">Todas</option></select></label>
@@ -477,8 +494,7 @@ async function loadPalmaresExtra(h116,h115){try{
  allSeasons=[...new Set(honours.flatMap(c=>c.rows.map(r=>r.season)))].sort((a,b)=>b-a);
  const countries=[...new Set(Object.values(teamCountry))].map(c=>countryNames[c]||c).sort((a,b)=>a.localeCompare(b,'es'));
  $('#pal-grank-country').innerHTML='<option value="">Todos</option>'+countries.map(c=>`<option>${esc(c)}</option>`).join('');
- const ents=entityNames();
- $('#pal-entities').innerHTML=ents.map(e=>`<option value="${esc(e)}">`).join('');
+ /* entidades para las sugerencias propias: se leen de entityNames() al teclear */
  renderCompRanking();renderGlobalRanking();renderSeasonView();renderSabias();
 }catch(e){$('#pal-grank-out').innerHTML=`<p class="err">No se pudieron cargar los datos avanzados (${esc(e.message)}).</p>`}}
 function entityNames(){const teams=new Set(),mgrs=new Set();
@@ -642,7 +658,7 @@ function showEntity(name){name=String(name||'').trim();if(!name)return;
  const byComp=[...st.details.entries()].map(([k,d])=>[k,d.champ.length]).filter(d=>d[1]>0).sort((a,b)=>b[1]-a[1]);
  const list=(kind)=>[...st.details.entries()].filter(([,d])=>d[kind].length)
   .sort((a,b)=>b[1][kind].length-a[1][kind].length)
-  .map(([comp,d])=>`<li><b>${esc(comp)}</b> (${d[kind].length}): ${d[kind].slice().sort((a,b)=>a-b).map(s=>'T'+s).join(', ')}</li>`).join('')||'<li class="mut">Ninguno.</li>';
+  .map(([comp,d])=>`<li><span class="ficha-comp">${trophyIcon(comp)}<b>${esc(comp)}</b></span> (${d[kind].length}): ${d[kind].slice().sort((a,b)=>a-b).map(s=>'T'+s).join(', ')}</li>`).join('')||'<li class="mut">Ninguno.</li>';
  out.innerHTML=`
  <h3>${isMgr?'':badgeImg(name)}${esc(name)} <span class="tag">${isMgr?'Mánager':(SEL_COMPS.size&&honours.some(c=>isSelComp(c)&&c.rows.some(r=>r.champ===name))?'Selección / equipo':'Equipo')}</span>${country?`<span class="tag">${esc(country)}</span>`:''}</h3>
  <div class="pills"><span class="pill">Títulos <b>${st.titles}</b></span><span class="pill">Subcampeonatos <b>${st.runners}</b></span>
@@ -652,7 +668,7 @@ function showEntity(name){name=String(name||'').trim();if(!name)return;
  ${partner?`<p class="small">${isMgr?'Equipo con mayor número de éxitos':'Mánager con más títulos en el equipo'}: <span class="clickable" data-entity="${esc(partner[0])}">${esc(partner[0])}</span> (${partner[1]} título${partner[1]!==1?'s':''})</p>`:''}
  <div class="grid2"><div><h3>Títulos (${st.titles})</h3><ul class="small">${list('champ')}</ul>
  <h3>Subcampeonatos (${st.runners})</h3><ul class="small">${list('runner')}</ul></div>
- <div><h3>Récords (${recs.length})</h3><ul class="small">${recs.map(r=>`<li><b>${esc(r.comp)}</b> (${r.wins} ${r.comp.includes('año')?'premios':'títulos'})${r.shared?' *':''}</li>`).join('')||'<li class="mut">Ninguno.</li>'}</ul>
+ <div><h3>Récords (${recs.length})</h3><ul class="small">${recs.map(r=>`<li><span class="ficha-comp">${trophyIcon(r.comp)}<b>${esc(r.comp)}</b></span> (${r.wins} ${r.comp.includes('año')?'premios':'títulos'})${r.shared?' *':''}</li>`).join('')||'<li class="mut">Ninguno.</li>'}</ul>
  ${recs.some(r=>r.shared)?'<p class="mut small">* Récord compartido</p>':''}
  <h3>Premios (${myAwards.length})</h3><ul class="small">${myAwards.length?`<li>${isMgr?'Mánager':'Equipo'} del año: ${myAwards.map(a=>'T'+a.season).join(', ')}</li>`:'<li class="mut">Ninguno.</li>'}</ul>
  ${appSeasons.length?`<h3>Participaciones</h3><p class="small">Total: ${appSeasons.length} · Primera: T${appSeasons[0]} · Última: T${appSeasons[appSeasons.length-1]}<br><span class="mut">${appSeasons.map(s=>'T'+s).join(', ')}</span></p>`:''}
@@ -751,8 +767,7 @@ async function loadClasificaciones(){try{
  const seasons=[...new Set(tables.map(t=>t.season))].sort((a,b)=>b-a);
  $('#cla-season').innerHTML=seasons.map(s=>`<option value="${s}">Temporada ${s}</option>`).join('');
  fillLeagues();
- const teams=[...new Set(tables.flatMap(t=>t.rows.map(r=>r.team)))].sort((a,b)=>a.localeCompare(b,'es'));
- $('#cla-teams').innerHTML=teams.map(t=>`<option value="${esc(t)}">`).join('');
+ /* equipos para las sugerencias propias: se leen de tables al teclear */
 }catch(e){fail($('#cla-out'),e)}}
 function fillLeagues(){const s=+$('#cla-season').value;
  const leagues=tables.filter(t=>t.season===s).map(t=>t.league);
@@ -776,6 +791,48 @@ $('#cla-team-btn').onclick=()=>{const q=norm($('#cla-team').value);if(!q)return;
  ${hits.map(h=>`<tr${h.pos===1?' class="champ"':''}><td class="n">T${h.s}</td><td>${esc(h.l)}</td><td class="n">${h.pos}</td><td class="n">${h.pj}</td><td class="n">${h.g}-${h.e}-${h.p}</td><td class="n">${h.gf}-${h.gc}</td><td class="n"><b>${h.pts}</b></td></tr>`).join('')}
  </table></div>`};
 
+
+/* ---------- Iconos de trofeo por competición: SVG dibujados en código propio,
+   genéricos, sin logos ni marcas. Forma según tipo y acento según ámbito. ---------- */
+function trophyIcon(comp){
+ const n=norm(comp);
+ let hash=0;for(const ch of comp)hash=(hash*31+ch.charCodeAt(0))>>>0;
+ const hues=[210,265,190,330,150,25,45,355,175,285];
+ const accent='hsl('+hues[hash%hues.length]+' 85% 62%)';
+ const gold='#f5c542',goldD='#b8860b',silver='#dbe4f2',silverD='#8fa3bf',bronze='#e09a5a';
+ let kind='cup',metal=gold,metalD=goldD,extra='';
+ if(/mundialito/.test(n)){kind='globe';metal=silver;metalD=silverD}
+ else if(n==='mundial'){kind='globe'}
+ else if(/champions/.test(n)){kind='ears';metal=silver;metalD=silverD}
+ else if(/europa league/.test(n)){kind='tall';metal='#f2a65a';metalD='#b96a1e'}
+ else if(/conference/.test(n)){kind='cup';metal='#7ee2a8';metalD='#2f9e63'}
+ else if(/libertadores/.test(n)){kind='tall'}
+ else if(/recopa/.test(n)){kind='laurel';metal=silver;metalD=silverD}
+ else if(/supercopa/.test(n)){kind='plate';metal=silver;metalD=silverD}
+ else if(/sub 21|youth|filiales/.test(n)){kind='sprout';metal='#a7f3d0';metalD='#34d399'}
+ else if(/^liga|torneo/.test(n)){kind='league'}
+ else if(/copa america|copa africa|copa asia|eurocopa|nations|confederaciones/.test(n)){kind='shieldcup'}
+ if(/femenina/.test(n))extra='<circle cx="16" cy="10" r="2.1" fill="#fb7185"/>';
+ if(/tsm/.test(n))extra='<path d="M16 6.2l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.3-2.3 1.3.5-2.5-1.8-1.7 2.5-.3z" fill="'+accent+'"/>';
+ if(/apertura/.test(n))extra='<circle cx="16" cy="9.5" r="2.4" fill="#fde68a"/><path d="M16 4.6v1.6M10.8 9.5h1.6M19.6 9.5h1.6M12.3 5.8l1.1 1.1M19.7 5.8l-1.1 1.1" stroke="#fde68a" stroke-width="1.3" stroke-linecap="round"/>';
+ if(/clausura/.test(n))extra='<path d="M19.4 6.2a4.4 4.4 0 1 0 2.6 6.4 5.4 5.4 0 0 1-2.6-6.4z" fill="#e0e7ff"/>';
+ const ribbon='<path d="M11 21.5h10l-1.2 3H12.2z" fill="'+accent+'"/>';
+ const base='<rect x="10.5" y="24.6" width="11" height="2.6" rx="1" fill="'+metalD+'"/><rect x="12.5" y="27.2" width="7" height="1.8" rx=".8" fill="#334155"/>';
+ const stem='<path d="M14.6 17.5h2.8l.7 4.4h-4.2z" fill="'+metalD+'"/>';
+ let body='';
+ if(kind==='globe')body='<circle cx="16" cy="10.5" r="6.6" fill="'+metal+'"/><ellipse cx="16" cy="10.5" rx="3" ry="6.6" fill="none" stroke="'+metalD+'" stroke-width="1.2"/><path d="M9.6 8.2h12.8M9.6 12.8h12.8" stroke="'+metalD+'" stroke-width="1.2" fill="none"/>'+stem;
+ else if(kind==='ears')body='<path d="M9.5 4.5h13l-.9 7.2a5.8 5.8 0 0 1-11.2 0z" fill="'+metal+'"/><path d="M9.5 5.5C5.8 5.5 4.6 9 6 11.6c1.1 2 3.4 2.9 5.2 2.4M22.5 5.5c3.7 0 4.9 3.5 3.5 6.1-1.1 2-3.4 2.9-5.2 2.4" fill="none" stroke="'+metalD+'" stroke-width="1.9" stroke-linecap="round"/><path d="M16 7l.9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L13 9.2l2.1-.3z" fill="'+accent+'"/>'+stem;
+ else if(kind==='tall')body='<path d="M11.5 3.8h9l-.7 9.5a4 4 0 0 1-7.6 0z" fill="'+metal+'"/><path d="M11.8 7.5c2.8 1.6 5.6 1.6 8.4 0" stroke="'+metalD+'" stroke-width="1.4" fill="none"/><path d="M15 17.2h2l.5 4.7h-3z" fill="'+metalD+'"/>';
+ else if(kind==='plate')body='<ellipse cx="16" cy="12" rx="8.6" ry="7.4" fill="'+metal+'"/><ellipse cx="16" cy="12" rx="5.6" ry="4.6" fill="none" stroke="'+metalD+'" stroke-width="1.5"/><path d="M16 8.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3L12.7 11l2.3-.3z" fill="'+accent+'"/><path d="M14.8 19.2h2.4l.5 2.7h-3.4z" fill="'+metalD+'"/>';
+ else if(kind==='shieldcup')body='<path d="M16 3.4l7.5 2.4v6.4c0 5-3.2 8.2-7.5 10-4.3-1.8-7.5-5-7.5-10V5.8z" fill="'+metal+'"/><path d="M16 5.8l5.2 1.7v4.9c0 3.6-2.2 6-5.2 7.4-3-1.4-5.2-3.8-5.2-7.4V7.5z" fill="none" stroke="'+accent+'" stroke-width="1.7"/><circle cx="16" cy="11.6" r="2.5" fill="'+accent+'"/><path d="M14.8 21.8h2.4l.5 2.4h-3.4z" fill="'+metalD+'"/>';
+ else if(kind==='league')body='<path d="M10 4.2h12l-1 7.6a5.2 5.2 0 0 1-10 0z" fill="'+metal+'"/><path d="M10.2 5.6C7.3 5.4 6 8 7 10.3c.8 1.8 2.8 2.6 4.4 2.2M21.8 5.6c2.9-.2 4.2 2.4 3.2 4.7-.8 1.8-2.8 2.6-4.4 2.2" fill="none" stroke="'+metalD+'" stroke-width="1.8" stroke-linecap="round"/><rect x="11.4" y="7.2" width="9.2" height="2.6" rx="1.2" fill="'+accent+'"/>'+extra+stem;
+ else if(kind==='laurel')body='<path d="M10.5 4.5h11l-.9 7a4.8 4.8 0 0 1-9.2 0z" fill="'+metal+'"/><path d="M7.6 17.5c-1.8-3.4-1.6-7.4.4-10.8M24.4 17.5c1.8-3.4 1.6-7.4-.4-10.8" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.6 2.2"/>'+stem;
+ else if(kind==='sprout')body='<path d="M11 8h10l-.8 5.6a4.4 4.4 0 0 1-8.4 0z" fill="'+metal+'"/><path d="M16 8c0-2.6 1.7-4.2 4.2-4.4-.2 2.7-1.7 4.3-4.2 4.4zM16 8c0-2.2-1.4-3.6-3.6-3.8.2 2.3 1.5 3.7 3.6 3.8z" fill="#4ade80"/>'+stem;
+ else body='<path d="M10 4.5h12l-1 7.4a5.2 5.2 0 0 1-10 0z" fill="'+metal+'"/><rect x="11.2" y="7.6" width="9.6" height="2.4" rx="1.2" fill="'+accent+'"/><path d="M10.2 5.8C7.4 5.6 6.2 8.1 7.1 10.3c.8 1.8 2.7 2.5 4.3 2.1M21.8 5.8c2.8-.2 4 2.3 3.1 4.5-.8 1.8-2.7 2.5-4.3 2.1" fill="none" stroke="'+metalD+'" stroke-width="1.8" stroke-linecap="round"/>'+extra+stem;
+ if(kind==='shieldcup'&&/femenina/.test(n))body+=extra;
+ return '<svg class="trophy" viewBox="0 0 32 32" role="img" aria-label="Trofeo: '+esc(comp)+'" title="'+esc(comp)+'">'+body+ribbon+base+'</svg>';
+}
+
 /* ---------- Cara a cara (results.txt) ---------- */
 const CATS=[['CLUBES','Clubes'],['SELECCIONES','Selecciones'],['FILIALES','Filiales'],['FEMENINO','Femenino']];
 let caraData={},caraCat='CLUBES';
@@ -797,8 +854,7 @@ async function loadCara(){try{
 function renderCats(){$('#cara-cats').innerHTML=CATS.filter(c=>caraData[c[0]]).map(([k,n])=>
  `<button class="pill" data-k="${k}" style="cursor:pointer;${k===caraCat?'border-color:var(--acc);color:var(--acc)':''}">${n} <b>${caraData[k].teams.size}</b></button>`).join('');
  document.querySelectorAll('#cara-cats .pill').forEach(b=>b.onclick=()=>{caraCat=b.dataset.k;renderCats();fillCaraTeams();renderCara()})}
-function fillCaraTeams(){const teams=[...caraData[caraCat].teams.keys()].sort((a,b)=>a.localeCompare(b,'es'));
- $('#cara-teams').innerHTML=teams.map(t=>`<option value="${esc(t)}">`).join('')}
+function fillCaraTeams(){/* sugerencias propias: se leen de caraData al teclear, con conteo de enfrentamientos */}
 function donut(wa,d,wb){const tot=wa+d+wb;if(!tot)return'';
  const seg=(v,off,col)=>{const f=v/tot;return `<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${col}" stroke-width="7" stroke-dasharray="${f*100} ${100-f*100}" stroke-dashoffset="${25-off*100}"/>`};
  return `<svg viewBox="0 0 42 42" width="150" height="150" role="img" aria-label="Victorias y empates">${seg(wa,0,'#3b82f6')}${seg(d,wa/tot,'#a3a3a3')}${seg(wb,(wa+d)/tot,'#f43f5e')}<text x="21" y="20" text-anchor="middle" fill="#e8edf7" font-size="7" font-weight="700">${tot}</text><text x="21" y="25.5" text-anchor="middle" fill="#93a0bb" font-size="3.4">partidos</text></svg>`}
@@ -833,6 +889,93 @@ for(const id of ['#cara-a','#cara-b','#cara-comp','#cara-from','#cara-to'])$(id)
 $('#cara-swap').onclick=()=>{const a=$('#cara-a').value;$('#cara-a').value=$('#cara-b').value;$('#cara-b').value=a;renderCara()};
 
 fromHash();
+
+
+/* ---------- Sugerencias propias en tiempo real en todos los buscadores ----------
+   Sustituye al datalist nativo: desplegable azul noche con teclado, clic,
+   resaltado de coincidencia y cierre al clicar fuera. En Cara a cara replica
+   el criterio original: con rival elegido solo salen rivales enfrentados y
+   el conteo va como «N vs»; sin rival, «N PJ». */
+let _entityMeta=null,_entityMetaKey='';
+function entitySuggestions(){
+ const key=honours.length+'/'+honours.reduce((a,c)=>a+c.rows.length,0);
+ if(_entityMeta&&_entityMetaKey===key)return _entityMeta;
+ const teams=new Map(),mgrs=new Map();
+ const bump=(m,k,t)=>{if(!validName(k))return;const e=m.get(k)||{name:k,titles:0};if(t)e.titles++;m.set(k,e)};
+ for(const c of honours)for(const r of c.rows){
+  bump(teams,r.champ,true);bump(teams,r.runner,false);
+  bump(mgrs,cleanMgr(r.mgrChamp),true);bump(mgrs,cleanMgr(r.mgrRunner),false)}
+ _entityMeta=[...teams.values()].map(e=>({...e,meta:e.titles?e.titles+' 🏆':'Equipo',badge:true}))
+  .concat([...mgrs.values()].map(e=>({...e,meta:e.titles?e.titles+' 🏆':'Mánager'})))
+  .sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ _entityMetaKey=key;return _entityMeta}
+function claTeamSuggestions(){
+ const m=new Map();
+ for(const t of tables)for(const r of t.rows){const e=m.get(r.team)||{name:r.team,seasons:new Set()};e.seasons.add(t.season);m.set(r.team,e)}
+ return [...m.values()].map(e=>({name:e.name,meta:e.seasons.size+' temp.',badge:true}))
+  .sort((a,b)=>a.name.localeCompare(b.name,'es'))}
+function caraOpponents(team){
+ const m=new Map();const rows=caraData[caraCat]?caraData[caraCat].rows:[];
+ for(const r of rows){if(r.h===team)m.set(r.a,(m.get(r.a)||0)+1);else if(r.a===team)m.set(r.h,(m.get(r.h)||0)+1)}
+ return m}
+function caraSuggestions(otherId){
+ const data=caraData[caraCat];if(!data)return[];
+ const other=$(otherId).value.trim();
+ const exact=data.teams.has(other)?other:null;
+ const src=exact?caraOpponents(exact):data.teams;
+ return [...src.entries()].filter(([t])=>t!==exact)
+  .map(([t,n])=>({name:t,meta:n+(exact?' vs':' PJ'),badge:true,count:n}))
+  .sort((a,b)=>a.name.localeCompare(b.name,'es'))}
+function highlightMatch(name,q){
+ if(!q)return esc(name);
+ const i=norm(name).indexOf(q);if(i<0)return esc(name);
+ return esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+q.length))+'</mark>'+esc(name.slice(i+q.length))}
+function attachSuggest(inp,source,onPick,limit){
+ if(!inp||inp.dataset.sug)return;inp.dataset.sug='1';
+ inp.setAttribute('role','combobox');inp.setAttribute('aria-expanded','false');inp.setAttribute('aria-autocomplete','list');
+ const wrap=document.createElement('span');wrap.className='sugwrap';
+ inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+ const box=document.createElement('div');box.className='suggest';box.setAttribute('role','listbox');
+ box.id='sug-'+(inp.id||Math.random().toString(36).slice(2));wrap.appendChild(box);
+ let items=[],hl=-1;
+ const close=()=>{box.classList.remove('open');inp.setAttribute('aria-expanded','false');hl=-1;inp.removeAttribute('aria-activedescendant')};
+ const paint=()=>{box.querySelectorAll('.sug-opt').forEach((el,i)=>{el.classList.toggle('hl',i===hl);
+   if(i===hl){inp.setAttribute('aria-activedescendant',el.id);el.scrollIntoView({block:'nearest'})}})};
+ const show=()=>{
+  const q=norm(inp.value.trim());
+  let all=[];try{all=source()||[]}catch(e){all=[]}
+  items=all.filter(it=>!q||norm(it.name).includes(q))
+   .sort((a,b)=>q?((norm(a.name).startsWith(q)?0:1)-(norm(b.name).startsWith(q)?0:1))||a.name.localeCompare(b.name,'es'):0)
+   .slice(0,limit||14);
+  hl=items.length?0:-1;
+  box.innerHTML=items.length?items.map((it,i)=>
+   `<div class="sug-opt${i===hl?' hl':''}" role="option" id="${box.id}-${i}" data-i="${i}" aria-selected="${i===hl}">${it.badge?badgeImg(it.name):''}<span class="sug-name">${highlightMatch(it.name,q)}</span>${it.meta?`<span class="sug-meta">${esc(it.meta)}</span>`:''}</div>`).join('')
+   :'<div class="sug-empty">Sin resultados</div>';
+  box.classList.add('open');inp.setAttribute('aria-expanded','true');paint()};
+ const pick=it=>{if(!it)return;inp.value=it.name;close();
+  inp.dispatchEvent(new Event('input',{bubbles:true}));
+  if(onPick)onPick(it.name);else inp.dispatchEvent(new Event('change',{bubbles:true}))};
+ inp.addEventListener('focus',show);
+ inp.addEventListener('input',show);
+ inp.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!box.classList.contains('open'))show();
+   hl=items.length?Math.min(items.length-1,Math.max(0,hl+(e.key==='ArrowDown'?1:-1))):-1;paint();e.preventDefault()}
+  else if(e.key==='Enter'){if(box.classList.contains('open')&&items[hl<0?0:hl]){pick(items[hl<0?0:hl]);e.preventDefault()}}
+  else if(e.key==='Escape'){close()}
+  else if(e.key==='Tab'){close()}});
+ box.addEventListener('mousedown',e=>e.preventDefault());
+ box.addEventListener('click',e=>{const o=e.target.closest('.sug-opt[data-i]');if(o)pick(items[+o.dataset.i])});
+ document.addEventListener('mousedown',e=>{if(!wrap.contains(e.target))close()});
+ inp.addEventListener('blur',()=>setTimeout(close,140));
+ return{show,close}}
+attachSuggest($('#pal-q'),entitySuggestions,()=>renderPalmares());
+attachSuggest($('#pal-grank-q'),()=>globalRankingData().map(([k,v])=>({name:k,meta:v+' 🏆',badge:grankMode!=='mgrs'})),()=>renderGlobalRanking());
+attachSuggest($('#pal-entity'),entitySuggestions,name=>showEntity(name));
+attachSuggest($('#pal-cmp-a'),entitySuggestions,()=>{if($('#pal-cmp-b').value.trim())compareEntities()});
+attachSuggest($('#pal-cmp-b'),entitySuggestions,()=>{if($('#pal-cmp-a').value.trim())compareEntities()});
+attachSuggest($('#cla-team'),claTeamSuggestions,()=>$('#cla-team-btn').click());
+attachSuggest($('#cara-a'),()=>caraSuggestions('#cara-b'),()=>{renderCara();if(!$('#cara-b').value.trim())$('#cara-b').focus()},100);
+attachSuggest($('#cara-b'),()=>caraSuggestions('#cara-a'),()=>renderCara(),100);
 
 /* ---------- Buscadores con lupa y botón de limpiar ---------- */
 (function(){
