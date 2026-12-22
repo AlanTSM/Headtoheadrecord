@@ -544,7 +544,7 @@ function selectComp(i){$('#pal-comp').value=i;const c=$('#pal-crank-comp');if(c)
  const comp=honours[i];if(comp)setState('comp',comp.name);
  renderPalmares();renderCompRanking();$('#pal-chart-out').innerHTML=''}
 
-function computeStreaks(){
+function computeStreaks(onlyTeam){
  /* Récords de rachas: categoría Clubes, todas las competiciones mezcladas,
     orden cronológico por temporada y, dentro de cada temporada, el orden
     de la base de resultados (no hay fechas). Resultado oficial, con las
@@ -553,6 +553,7 @@ function computeStreaks(){
  const best={W:null,U:null,L:null,D:null},cur=new Map();
  for(const r of rows){
   for(const[team,gf,ga]of[[r.h,r.oh,r.oa],[r.a,r.oa,r.oh]]){
+   if(onlyTeam&&team!==onlyTeam)continue;
    const res=gf>ga?'W':gf<ga?'L':'D';
    let c=cur.get(team);
    if(!c){c={W:0,U:0,L:0,D:0,start:{},comps:{}};cur.set(team,c)}
@@ -564,6 +565,22 @@ function computeStreaks(){
      if(!best[k]||c[k]>best[k].n)best[k]={n:c[k],team,from:c.start[k],to:r,comps:[...c.comps[k]]};
     }else c[k]=0}}}
  return best}
+
+function streakCards(st){
+ const card=(ico,lbl,b)=>b&&b.n?`<div class="dato racha"><div class="ico" aria-hidden="true">${ico}</div>
+  <div class="num">${b.n}</div><div class="lbl">${lbl}</div>
+  <div class="team">${badgeImg(b.team)}${ent(b.team)}</div>
+  <div class="ctx">T${b.from.s} · ${esc(b.from.c)} → T${b.to.s} · ${esc(b.to.c)}<br>${b.comps.map(esc).join(' · ')}</div></div>`:'';
+ return card('🔥','Más partidos seguidos ganando',st.W)
+  +card('🛡️','Más partidos seguidos sin perder',st.U)
+  +card('📉','Más partidos seguidos perdiendo',st.L)
+  +card('🤝','Más partidos seguidos empatando',st.D)}
+function teamStreaksHtml(name){
+ if(!caraData.CLUBES)return '<p class="mut small">Cargando rachas desde la base de resultados…</p>';
+ const st=computeStreaks(name);
+ if(!st.W&&!st.U)return '<p class="mut small">Sin partidos de clubes en la base de resultados, así que no hay rachas que mostrar.</p>';
+ return `<div class="datos-grid">${streakCards(st)}</div>
+ <p class="mut small">Rachas propias en la categoría Clubes, todas las competiciones mezcladas, orden cronológico por temporada y orden de la base dentro de cada temporada, con el resultado oficial (sanciones incluidas), igual que en Datos generales.</p>`}
 function renderDatos(){
  const out=$('#pal-datos');if(!out||!honours.length)return;
  const rows=honours.flatMap(c=>c.rows);
@@ -581,17 +598,7 @@ function renderDatos(){
  ${dato('🧠',fmtN(mgrs.size),'Mánagers diferentes que han ganado títulos')}
  </div>
  <h3>Récords de rachas</h3>
- <div class="datos-grid">${(()=>{
-  const st=computeStreaks();
-  const card=(ico,lbl,b)=>b?`<div class="dato racha"><div class="ico" aria-hidden="true">${ico}</div>
-   <div class="num">${b.n}</div><div class="lbl">${lbl}</div>
-   <div class="team">${badgeImg(b.team)}${ent(b.team)}</div>
-   <div class="ctx">T${b.from.s} · ${esc(b.from.c)} → T${b.to.s} · ${esc(b.to.c)}<br>${b.comps.map(esc).join(' · ')}</div></div>`:'';
-  return card('🔥','Más partidos seguidos ganando',st.W)
-   +card('🛡️','Más partidos seguidos sin perder',st.U)
-   +card('📉','Más partidos seguidos perdiendo',st.L)
-   +card('🤝','Más partidos seguidos empatando',st.D)})()}
- </div>
+ <div class="datos-grid">${streakCards(computeStreaks())}</div>
  <p class="mut small">Rachas calculadas en la categoría Clubes con todas las competiciones mezcladas, en orden cronológico por temporada y, dentro de cada temporada, en el orden de la base de resultados (no constan fechas). Se usa el resultado oficial, sanciones tácticas incluidas, como en las clasificaciones históricas y el cara a cara; selecciones, filiales y femenino quedan fuera por ser universos aparte.</p>
  <p class="mut small">Calculado en vivo de las bases históricas: ${fmtN(honours.length)} competiciones en el palmarés (h157) y la base de resultados completa (clubes, selecciones, filiales y femenino). Goles según el resultado del campo, sin el ajuste de las sanciones tácticas; títulos = campeones registrados en el palmarés. Media de ${(goles/Math.max(1,partidos)).toFixed(2).replace('.',',')} goles por partido.</p>`}
 
@@ -851,9 +858,13 @@ function showEntity(name){name=String(name||'').trim();if(!name)return;setState(
  <h3>Premios (${myAwards.length})</h3><ul class="small">${myAwards.length?`<li>${isMgr?'Mánager':'Equipo'} del año: ${myAwards.map(a=>'T'+a.season).join(', ')}</li>`:'<li class="mut">Ninguno.</li>'}</ul>
  ${appSeasons.length?`<h3>Participaciones</h3><p class="small">Total: ${appSeasons.length} · Primera: T${appSeasons[0]} · Última: T${appSeasons[appSeasons.length-1]}<br><span class="mut">${appSeasons.map(s=>'T'+s).join(', ')}</span></p>`:''}
  </div></div>
+ ${isMgr?'':`<h3>Rachas del equipo</h3><div id="ficha-rachas">${teamStreaksHtml(name)}</div>`}
  ${barChart([...byDecade.entries()].sort(),'Títulos por bloque de 10 temporadas')}
  ${byComp.length>1?donutChart(byComp.slice(0,9),'Títulos por competición',{compLinks:true}):''}`;
- bindEntities(out)}
+ bindEntities(out);
+ if(!isMgr&&!caraData.CLUBES)loadResults().then(()=>{
+  const el=$('#ficha-rachas');
+  if(el&&currentEntity&&currentEntity.name===name)el.innerHTML=teamStreaksHtml(name)}).catch(()=>{})}
 function ent(name,bold){name=String(name||'').trim();
  if(!validName(name))return esc(name);
  return `<span class="clickable entity-link" data-entity="${esc(name)}" title="Ver ficha de ${esc(name)}">${bold?'<b>'+esc(name)+'</b>':esc(name)}</span>`}
