@@ -232,6 +232,9 @@ svg text.entity-link:hover{fill:var(--acc);text-decoration:underline}
 .quiz-timer{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
 .quiz-final{text-align:center;padding:10px 0}
 .quiz-final .big{font-size:2.4rem;font-weight:800}
+.racha .num{font-size:1.7rem}
+.racha .team{font-weight:800;font-size:1.02rem;margin-top:2px}
+.racha .ctx{color:var(--mut);font-size:.82rem;margin-top:4px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -540,6 +543,27 @@ function openCompRanking(name){initSection('palmares');
 function selectComp(i){$('#pal-comp').value=i;const c=$('#pal-crank-comp');if(c)c.value=i;
  const comp=honours[i];if(comp)setState('comp',comp.name);
  renderPalmares();renderCompRanking();$('#pal-chart-out').innerHTML=''}
+
+function computeStreaks(){
+ /* Récords de rachas: categoría Clubes, todas las competiciones mezcladas,
+    orden cronológico por temporada y, dentro de cada temporada, el orden
+    de la base de resultados (no hay fechas). Resultado oficial, con las
+    sanciones tácticas incluidas, como en clasificaciones y cara a cara. */
+ const rows=(caraData.CLUBES?caraData.CLUBES.rows:[]).slice().sort((a,b)=>a.s-b.s);
+ const best={W:null,U:null,L:null,D:null},cur=new Map();
+ for(const r of rows){
+  for(const[team,gf,ga]of[[r.h,r.oh,r.oa],[r.a,r.oa,r.oh]]){
+   const res=gf>ga?'W':gf<ga?'L':'D';
+   let c=cur.get(team);
+   if(!c){c={W:0,U:0,L:0,D:0,start:{},comps:{}};cur.set(team,c)}
+   for(const k of['W','U','L','D']){
+    const hit=res===k||(k==='U'&&res!=='L');
+    if(hit){
+     if(!c[k]){c.start[k]=r;c.comps[k]=new Set()}
+     c[k]++;c.comps[k].add(r.c);
+     if(!best[k]||c[k]>best[k].n)best[k]={n:c[k],team,from:c.start[k],to:r,comps:[...c.comps[k]]};
+    }else c[k]=0}}}
+ return best}
 function renderDatos(){
  const out=$('#pal-datos');if(!out||!honours.length)return;
  const rows=honours.flatMap(c=>c.rows);
@@ -556,6 +580,19 @@ function renderDatos(){
  ${dato('🏆',fmtN(rows.length),'Títulos otorgados')}
  ${dato('🧠',fmtN(mgrs.size),'Mánagers diferentes que han ganado títulos')}
  </div>
+ <h3>Récords de rachas</h3>
+ <div class="datos-grid">${(()=>{
+  const st=computeStreaks();
+  const card=(ico,lbl,b)=>b?`<div class="dato racha"><div class="ico" aria-hidden="true">${ico}</div>
+   <div class="num">${b.n}</div><div class="lbl">${lbl}</div>
+   <div class="team">${badgeImg(b.team)}${ent(b.team)}</div>
+   <div class="ctx">T${b.from.s} · ${esc(b.from.c)} → T${b.to.s} · ${esc(b.to.c)}<br>${b.comps.map(esc).join(' · ')}</div></div>`:'';
+  return card('🔥','Más partidos seguidos ganando',st.W)
+   +card('🛡️','Más partidos seguidos sin perder',st.U)
+   +card('📉','Más partidos seguidos perdiendo',st.L)
+   +card('🤝','Más partidos seguidos empatando',st.D)})()}
+ </div>
+ <p class="mut small">Rachas calculadas en la categoría Clubes con todas las competiciones mezcladas, en orden cronológico por temporada y, dentro de cada temporada, en el orden de la base de resultados (no constan fechas). Se usa el resultado oficial, sanciones tácticas incluidas, como en las clasificaciones históricas y el cara a cara; selecciones, filiales y femenino quedan fuera por ser universos aparte.</p>
  <p class="mut small">Calculado en vivo de las bases históricas: ${fmtN(honours.length)} competiciones en el palmarés (h157) y la base de resultados completa (clubes, selecciones, filiales y femenino). Goles según el resultado del campo, sin el ajuste de las sanciones tácticas; títulos = campeones registrados en el palmarés. Media de ${(goles/Math.max(1,partidos)).toFixed(2).replace('.',',')} goles por partido.</p>`}
 
 function loadPalmares(){if(!palmaresPromise)palmaresPromise=loadPalmaresInner();return palmaresPromise}
