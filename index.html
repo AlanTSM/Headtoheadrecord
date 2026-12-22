@@ -188,21 +188,43 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:999px
 @media(max-width:640px){.race-name{width:104px;font-size:.85rem}.race-num{width:56px;font-size:.88rem}.evo-counter{font-size:1.3rem}.evo-play{min-width:128px}}
 @media(prefers-reduced-motion:reduce){.race-row,.race-bar,.race-run{transition:none}}
 
+
+/* ---------- Portada, buscador global, nombres clicables, cara a cara ---------- */
+.global-search{max-width:520px;margin:14px auto 2px;text-align:left}
+.controls label.narrow{flex:0 0 92px}
+.controls label.narrow input{text-align:center;padding-left:8px;padding-right:8px}
+.entity-link{cursor:pointer}
+.entity-link:hover{text-decoration:underline;color:var(--acc)}
+svg text.entity-link:hover{fill:var(--acc);text-decoration:underline}
+.cara-extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:640px){.cara-extra{grid-template-columns:1fr}}
+.cara-extra .panel{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cara-extra h3{margin:0 0 8px}
+.last5{list-style:none;margin:0;padding:0}
+.last5 li{padding:6px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.last5 li:last-child{border-bottom:0}
+.streak{font-size:1.02rem}
 </style>
 </head>
 <body>
 <header>
 <h1>Archivo Histórico de TSM</h1>
 <p class="sub">Palmarés, clasificaciones históricas y cara a cara de TuSoccerManager en una sola página.</p>
+<div class="global-search"><input type="text" id="global-q" placeholder="Buscar equipo o mánager en todo el Archivo…" autocomplete="off" aria-label="Buscador global de equipo o mánager"></div>
 </header>
 <main>
 <nav class="mainnav" aria-label="Secciones del Archivo Histórico">
 <button class="burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-panel">☰ Menú<span class="where" id="nav-where"></span></button>
 <div class="nav-panel" id="nav-panel">
+<div class="nav-group" data-group="portada">
+<div class="nav-head"><button class="tab" data-sec="portada" aria-pressed="true">Portada</button><button class="chev" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Secciones de Portada">▾</button></div>
+<div class="dropdown" role="menu" aria-label="Secciones de Portada" hidden>
+<button type="button" role="menuitem" data-go="portada/temporada">Temporada a temporada<small>Campeones de cada temporada</small></button></div>
+</div>
 <div class="nav-group" data-group="palmares">
-<div class="nav-head"><button class="tab" data-sec="palmares" aria-pressed="true">Palmarés</button><button class="chev" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Secciones de Palmarés">▾</button></div>
+<div class="nav-head"><button class="tab" data-sec="palmares" aria-pressed="false">Palmarés</button><button class="chev" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Secciones de Palmarés">▾</button></div>
 <div class="dropdown" role="menu" aria-label="Secciones de Palmarés" hidden>
-<button type="button" role="menuitem" data-go="palmares/competicion">Por competición<small>Campeón y subcampeón temporada a temporada</small></button><button type="button" role="menuitem" data-go="palmares/rankings-competicion">Rankings de la competición<small>Equipos, mánagers, países y gráficas</small></button><button type="button" role="menuitem" data-go="palmares/rankings-globales">Rankings globales<small>Clubes, mánagers y selecciones</small></button><button type="button" role="menuitem" data-go="palmares/ficha">Ficha de equipo o mánager<small>Títulos, récords, premios y gráficas</small></button><button type="button" role="menuitem" data-go="palmares/comparador">Comparador<small>Dos entidades frente a frente</small></button><button type="button" role="menuitem" data-go="palmares/temporada">Temporada a temporada<small>Campeones de cada temporada</small></button><button type="button" role="menuitem" data-go="palmares/sabias">¿Sabías que…?<small>Curiosidades del archivo</small></button><button type="button" role="menuitem" data-go="palmares/laureados">Más laureados<small>Club y mánager con más títulos</small></button><button type="button" role="menuitem" data-go="palmares/del-ano">Equipo y mánager del año<small>Premios anuales y períodos</small></button></div>
+<button type="button" role="menuitem" data-go="palmares/competicion">Por competición<small>Campeón y subcampeón temporada a temporada</small></button><button type="button" role="menuitem" data-go="palmares/rankings-competicion">Rankings de la competición<small>Equipos, mánagers, países y gráficas</small></button><button type="button" role="menuitem" data-go="palmares/rankings-globales">Rankings globales<small>Clubes, mánagers y selecciones</small></button><button type="button" role="menuitem" data-go="palmares/ficha">Ficha de equipo o mánager<small>Títulos, récords, premios y gráficas</small></button><button type="button" role="menuitem" data-go="palmares/comparador">Comparador<small>Dos entidades frente a frente</small></button><button type="button" role="menuitem" data-go="palmares/sabias">¿Sabías que…?<small>Curiosidades del archivo</small></button><button type="button" role="menuitem" data-go="palmares/laureados">Más laureados<small>Club y mánager con más títulos</small></button><button type="button" role="menuitem" data-go="palmares/del-ano">Equipo y mánager del año<small>Premios anuales y períodos</small></button></div>
 </div>
 <div class="nav-group" data-group="clasificaciones">
 <div class="nav-head"><button class="tab" data-sec="clasificaciones" aria-pressed="false">Clasificaciones históricas</button><button class="chev" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Secciones de Clasificaciones históricas">▾</button></div>
@@ -218,7 +240,17 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:999px
 </nav>
 <p class="crumb" id="crumb" aria-live="polite"></p>
 
-<section id="sec-palmares">
+<section id="sec-portada">
+<div class="card" data-sub="temporada"><h2>Temporada a temporada</h2>
+<div class="controls">
+<label class="narrow">Temporada<input type="number" id="pal-season-num" min="1" value="37"></label>
+<button class="ghost" id="pal-season-prev" type="button">← Anterior</button>
+<button class="ghost" id="pal-season-next" type="button">Siguiente →</button>
+</div>
+<div id="pal-season-out" class="loading">…</div></div>
+</section>
+
+<section id="sec-palmares" hidden>
 <div class="card" data-sub="competicion">
 <h2>Palmarés por competición</h2>
 <div class="controls">
@@ -281,16 +313,7 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:999px
 <div id="pal-cmp-out"><p class="mut small">Elige dos entidades para comparar títulos y subcampeonatos, con detalle por competición.</p></div>
 </div>
 
-<div class="grid2">
-<div class="card" data-sub="temporada"><h2>Temporada a temporada</h2>
-<div class="controls">
-<label>Temporada<input type="number" id="pal-season-num" min="1" value="37"></label>
-<button class="ghost" id="pal-season-prev" type="button">← Anterior</button>
-<button class="ghost" id="pal-season-next" type="button">Siguiente →</button>
-</div>
-<div id="pal-season-out" class="loading">…</div></div>
 <div class="card" data-sub="sabias"><h2>¿Sabías que…?</h2><div id="pal-sabias" class="loading">…</div></div>
-</div>
 <div class="grid2">
 <div class="card" data-sub="laureados"><h2>Club / selección más laureado</h2><div id="pal-rank-teams" class="loading">…</div></div>
 <div class="card" data-sub="laureados"><h2>Mánager más laureado</h2><div id="pal-rank-mgrs" class="loading">…</div></div>
@@ -304,7 +327,7 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:999px
 <h2>Clasificación histórica</h2>
 <div class="controls">
 <label>Temporada<select id="cla-season"></select></label>
-<label>Liga<select id="cla-league"></select></label>
+<label>Competición<select id="cla-league"></select></label>
 </div>
 <div id="cla-out" class="loading">Cargando clasificaciones…</div>
 </div>
@@ -332,6 +355,7 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:999px
 <label>Desde<select id="cara-from"><option value="">Primera</option></select></label>
 <label>Hasta<select id="cara-to"><option value="">Última</option></select></label>
 </div>
+<div class="pills" style="margin-top:10px"><label class="chk" title="Contar solo el resultado del campo, como en el cara a cara original"><input type="checkbox" id="cara-ignore"> Ignorar sanciones</label></div>
 <div id="cara-out" class="loading">Cargando resultados históricos…</div>
 </div>
 </section>
@@ -354,11 +378,17 @@ function fail(el,e){el.innerHTML=`<p class="err">No se pudieron cargar los datos
 
 /* ---------- Navegación: pestañas + menús desplegables ---------- */
 const loaded={};
-const NAV_LABELS={palmares:'Palmarés',clasificaciones:'Clasificaciones históricas',cara:'Cara a cara'};
+const NAV_LABELS={portada:'Portada',palmares:'Palmarés',clasificaciones:'Clasificaciones históricas',cara:'Cara a cara'};
 const SUB_LABELS={competicion:'Por competición','rankings-competicion':'Rankings de la competición','rankings-globales':'Rankings globales',ficha:'Ficha de equipo o mánager',comparador:'Comparador',temporada:'Temporada a temporada',sabias:'¿Sabías que…?',laureados:'Más laureados','del-ano':'Equipo y mánager del año',clasificacion:'Clasificación histórica',historial:'Historial de un equipo',enfrentamiento:'Enfrentamiento'};
-const DEFAULT_SUB={palmares:'competicion',clasificaciones:'clasificacion',cara:'enfrentamiento'};
+const DEFAULT_SUB={portada:'temporada',palmares:'competicion',clasificaciones:'clasificacion',cara:'enfrentamiento'};
 const lastSub={...DEFAULT_SUB};
-let curSec='palmares',curSub='competicion';
+let curSec='portada',curSub='temporada';
+/* Enlace compartible completo: #seccion/subseccion?clave=valor&… */
+let hashState={};
+function writeHash(){const q=new URLSearchParams(hashState).toString();
+ const h='#'+curSec+'/'+curSub+(q?'?'+q:'');
+ if(location.hash!==h)history.replaceState(null,'',h)}
+function setState(k,v){if(v==null||v===''||v===false)delete hashState[k];else hashState[k]=String(v);writeHash()}
 /* Las tarjetas en rejilla pasan a ser tarjetas sueltas: se muestra solo la subsección elegida */
 document.querySelectorAll('.grid2').forEach(g=>{while(g.firstChild)g.parentNode.insertBefore(g.firstChild,g);g.remove()});
 function closeDropdowns(except){document.querySelectorAll('.nav-group').forEach(g=>{
@@ -377,8 +407,7 @@ function showSub(sec,sub,opts={}){
  $('#crumb').innerHTML=`${esc(NAV_LABELS[sec])} <span aria-hidden="true">›</span> <b>${esc(SUB_LABELS[sub])}</b>`;
  $('#nav-where').textContent=SUB_LABELS[sub];
  closeDropdowns();closePanel();
- if(!opts.keepHash){const h='#'+sec+'/'+sub;
-  if(location.hash!==h)history.replaceState(null,'',h)}
+ if(!opts.keepHash)writeHash()
  initSection(sec);
  if(opts.scroll){try{window.scrollTo({top:document.querySelector('.mainnav').offsetTop-8,behavior:'smooth'})}catch(e){}}
 }
@@ -403,11 +432,29 @@ $('#nav-burger').onclick=()=>{const p=$('#nav-panel');const open=!p.classList.co
  if(!open)closeDropdowns()};
 document.addEventListener('click',e=>{if(!e.target.closest('.mainnav')){closeDropdowns();closePanel()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDropdowns();closePanel()}});
-function fromHash(){const m=location.hash.replace(/^#\/?/,'').split('/');
- if(NAV_LABELS[m[0]]&&m[1])showSub(m[0],m[1],{keepHash:true});else if(NAV_LABELS[m[0]])showSub(m[0],lastSub[m[0]]);else showSub('palmares','competicion')}
+function fromHash(){const raw=location.hash.replace(/^#\/?/,'');const qi=raw.indexOf('?');
+ const path=qi>=0?raw.slice(0,qi):raw;
+ hashState=Object.fromEntries(new URLSearchParams(qi>=0?raw.slice(qi+1):''));
+ let m=path.split('/');
+ if(m[0]==='palmares'&&m[1]==='temporada')m=['portada','temporada']; /* enlaces antiguos */
+ if(NAV_LABELS[m[0]]&&m[1])showSub(m[0],m[1],{keepHash:true});
+ else if(NAV_LABELS[m[0]])showSub(m[0],lastSub[m[0]]);
+ else showSub('portada','temporada');
+ applyHashState()}
 window.addEventListener('hashchange',fromHash);
 function initSection(s){if(loaded[s])return;loaded[s]=true;
- if(s==='palmares')loadPalmares();else if(s==='clasificaciones')loadClasificaciones();else loadCara();}
+ if(s==='portada'||s==='palmares')loadPalmares();
+ else if(s==='clasificaciones')loadClasificaciones();
+ else loadCara();}
+function applyHashState(){ /* restaura la vista del enlace compartido */
+ if(hashState.temp)$('#pal-season-num').value=hashState.temp;
+ if(honours.length&&hashState.comp){const i=honours.findIndex(c=>c.name===hashState.comp);
+  if(i>=0){$('#pal-comp').value=i;renderPalmares();renderCompRanking()}}
+ if(honours.length&&hashState.entidad&&curSub==='ficha')showEntity(hashState.entidad);
+ if(honours.length)renderSeasonView();
+ if(tables.length&&curSec==='clasificaciones')applyClaHash();
+ if(Object.keys(caraData).length&&curSec==='cara')applyCaraHash();
+}
 
 /* ---------- Palmarés (h157 + h116 + h115) ---------- */
 let honours=[];
@@ -423,15 +470,17 @@ function parseHonours(t){const comps=[];let cur=null;
    if(sm){const champ=(sm[3]||'')||f[1];const rest=sm[3]?f.slice(1):f.slice(2);
     cur.rows.push({season:+sm[1],edition:sm[2]?+sm[2]:null,champ,runner:rest[0]||'',mgrChamp:rest[1]||'',mgrRunner:rest[2]||''})}}}
  if(cur&&cur.name)comps.push(cur);return comps.filter(c=>c.rows.length)}
-async function loadPalmares(){try{
+let palmaresPromise=null;
+function loadPalmares(){if(!palmaresPromise)palmaresPromise=loadPalmaresInner();return palmaresPromise}
+async function loadPalmaresInner(){try{
  await loadBadges();
  const [h157,h116,h115]=await Promise.all([fetchText(FORO+'h157-alltimehonoursdb-html'),fetchText(FORO+'h116-teamandmanageroftheyear-html'),fetchText(FORO+'h115-seasonbyseason-html')]);
  honours=parseHonours(preText(h157));
  $('#pal-comp').innerHTML=honours.map((c,i)=>`<option value="${i}">${esc(c.name)} (${c.editions||c.rows.length})</option>`).join('');
- renderPalmares();renderRankings();loadPalmaresExtra(h116,h115);
+ renderPalmares();renderRankings();loadPalmaresExtra(h116,h115).then(()=>applyHashState());
  const years=preText(h116).split('\n').filter(l=>l.trim()).map(l=>l.split(':').map(x=>x.trim()));
  $('#pal-year').innerHTML='<div class="scroll"><table><tr><th>Temporada</th><th>Equipo del año</th><th>Mánager del año</th></tr>'+
-  years.map(y=>{const p=(y[1]||'').split('/').map(x=>x.trim());return `<tr><td>${esc(y[0])}</td><td>${badgeImg(p[0])}${esc(p[0]||'')}</td><td>${esc(p[1]||'')}</td></tr>`}).join('')+'</table></div>';
+  years.map(y=>{const p=(y[1]||'').split('/').map(x=>x.trim());return `<tr><td>${esc(y[0])}</td><td>${badgeImg(p[0])}${ent(p[0])}</td><td>${ent(p[1])}</td></tr>`}).join('')+'</table></div>';
  $('#pal-periods').innerHTML=preText(h115).split('\n').filter(l=>l.trim()).map(l=>esc(l)).join('<br>');
 }catch(e){fail($('#pal-out'),e)}}
 function renderPalmares(){const c=honours[+$('#pal-comp').value||0];if(!c)return;
@@ -440,7 +489,7 @@ function renderPalmares(){const c=honours[+$('#pal-comp').value||0];if(!c)return
  $('#pal-out').className='';
  $('#pal-out').innerHTML=`<p class="mut small">${esc(c.name)} · ${c.editions||c.rows.length} ediciones disputadas${q?` · ${rows.length} con «${esc($('#pal-q').value)}»`:''}</p>
  <div class="scroll"><table><tr><th class="n">Temp.</th><th>Campeón</th><th>Subcampeón</th><th>Mánager camp.</th><th>Mánager sub.</th></tr>
- ${rows.slice().reverse().map(r=>`<tr><td class="n">T${r.season}${r.edition?' ('+r.edition+'ª)':''}</td><td>${badgeImg(r.champ)}<b>${esc(r.champ)}</b></td><td>${badgeImg(r.runner)}${esc(r.runner)}</td><td>${esc(r.mgrChamp)}</td><td>${esc(r.mgrRunner)}</td></tr>`).join('')}
+ ${rows.slice().reverse().map(r=>`<tr><td class="n">T${r.season}${r.edition?' ('+r.edition+'ª)':''}</td><td>${badgeImg(r.champ)}${ent(r.champ,true)}</td><td>${badgeImg(r.runner)}${ent(r.runner)}</td><td>${ent(cleanMgr(r.mgrChamp))}</td><td>${ent(cleanMgr(r.mgrRunner))}</td></tr>`).join('')}
  </table></div>`}
 function renderRankings(){const teams=new Map(),mgrs=new Map();
  const add=(m,k,sub)=>{if(!k)return;const e=m.get(k)||{t:0,s:0};sub?e.s++:e.t++;m.set(k,e)};
@@ -448,10 +497,10 @@ function renderRankings(){const teams=new Map(),mgrs=new Map();
   add(mgrs,r.mgrChamp.replace(/^@/,'').replace(/^"|"$/g,''));add(mgrs,r.mgrRunner.replace(/^@/,'').replace(/^"|"$/g,''),true)}
  const top=m=>[...m.entries()].filter(([k])=>k&&!/^(S\.M\.|No se|Ningún)/.test(k)).sort((a,b)=>b[1].t-a[1].t||b[1].s-a[1].s).slice(0,15);
  const tbl=(rows,img)=>'<div class="scroll"><table><tr><th class="n">#</th><th>Nombre</th><th class="n">Títulos</th><th class="n">Subcamp.</th></tr>'+
-  rows.map(([k,v],i)=>`<tr${i===0?' class="champ"':''}><td class="n">${i+1}</td><td>${img?badgeImg(k):''}${esc(k)}</td><td class="n"><b>${v.t}</b></td><td class="n">${v.s}</td></tr>`).join('')+'</table></div>';
+  rows.map(([k,v],i)=>`<tr${i===0?' class="champ"':''}><td class="n">${i+1}</td><td>${img?badgeImg(k):''}${ent(k)}</td><td class="n"><b>${v.t}</b></td><td class="n">${v.s}</td></tr>`).join('')+'</table></div>';
  $('#pal-rank-teams').innerHTML=tbl(top(teams),true);
  $('#pal-rank-mgrs').innerHTML=tbl(top(mgrs),false);}
-$('#pal-comp').onchange=()=>{renderPalmares();renderCompRanking();$('#pal-chart-out').innerHTML=''};$('#pal-q').oninput=renderPalmares;
+$('#pal-comp').onchange=()=>{const c=honours[+$('#pal-comp').value];if(c)setState('comp',c.name);renderPalmares();renderCompRanking();$('#pal-chart-out').innerHTML=''};$('#pal-q').oninput=renderPalmares;
 
 /* ---------- Palmarés avanzado (equivalente a listofhonours, código propio) ---------- */
 const SEL_COMPS=new Set(['Copa América','Copa África','Copa Asia-Oceanía','Copa Confederaciones','Eurocopa','Mundial','Nations League','Eurocopa femenina']);
@@ -463,14 +512,14 @@ const validName=n=>n&&!/^(S\.M\.|No se|Ningún|Ningun)/.test(n);
 let awards=[],teamCountry={},countryNames={},appearances={},allSeasons=[],crankMode='teams',grankMode='clubs',invertOrder=false,evoTimer=null;
 const PALETTE=['#3b82f6','#f43f5e','#22d3ee','#f5c542','#34d399','#a78bfa','#fb923c','#f472b6','#94a3b8','#4ade80'];
 
-function barChart(data,title){if(!data.length)return'<p class="mut small">Sin datos para la gráfica.</p>';
+function barChart(data,title,clickable){if(!data.length)return'<p class="mut small">Sin datos para la gráfica.</p>';
  const max=Math.max(...data.map(d=>d[1])),h=data.length*26+34;
  return `<h3>${esc(title)}</h3><svg class="chart" viewBox="0 0 640 ${h}" role="img" aria-label="${esc(title)}">`+
  data.map(([k,v],i)=>{const y=8+i*26,w=Math.max(2,v/max*330);
-  return `<text x="0" y="${y+15}" fill="#e8edf7" font-size="13">${esc(String(k).slice(0,30))}</text><rect x="215" y="${y+2}" width="${w}" height="17" rx="4" fill="${PALETTE[i%PALETTE.length]}"/><text x="${222+w}" y="${y+15}" fill="#93a0bb" font-size="13" font-weight="700">${v}</text>`}).join('')+'</svg>'}
+  return `<text x="0" y="${y+15}" fill="#e8edf7" font-size="13"${clickable&&validName(k)?` class="entity-link" data-entity="${esc(k)}"`:''}>${esc(String(k).slice(0,30))}</text><rect x="215" y="${y+2}" width="${w}" height="17" rx="4" fill="${PALETTE[i%PALETTE.length]}"/><text x="${222+w}" y="${y+15}" fill="#93a0bb" font-size="13" font-weight="700">${v}</text>`}).join('')+'</svg>'}
 function donutChart(data,title){const tot=data.reduce((a,d)=>a+d[1],0);if(!tot)return'';
  let off=0;const segs=data.map(([k,v],i)=>{const f=v/tot;const el=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${PALETTE[i%PALETTE.length]}" stroke-width="7" stroke-dasharray="${f*100} ${100-f*100}" stroke-dashoffset="${25-off*100}"/>`;off+=f;return el}).join('');
- return `<h3>${esc(title)}</h3><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><svg viewBox="0 0 42 42" width="170" height="170" role="img" aria-label="${esc(title)}">${segs}<text x="21" y="20" text-anchor="middle" fill="#e8edf7" font-size="7" font-weight="700">${tot}</text><text x="21" y="25.5" text-anchor="middle" fill="#93a0bb" font-size="3.4">títulos</text></svg><div class="legend" style="flex-direction:column;gap:5px">${data.map(([k,v],i)=>`<span><span style="color:${PALETTE[i%PALETTE.length]}">■</span> ${esc(k)}: <b>${v}</b> (${(v/tot*100).toFixed(1)}%)</span>`).join('')}</div></div>`}
+ return `<h3>${esc(title)}</h3><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><svg viewBox="0 0 42 42" width="170" height="170" role="img" aria-label="${esc(title)}">${segs}<text x="21" y="20" text-anchor="middle" fill="#e8edf7" font-size="7" font-weight="700">${tot}</text><text x="21" y="25.5" text-anchor="middle" fill="#93a0bb" font-size="3.4">títulos</text></svg><div class="legend" style="flex-direction:column;gap:5px">${data.map(([k,v],i)=>`<span><span style="color:${PALETTE[i%PALETTE.length]}">■</span> ${k==='Resto'?esc(k):ent(k)}: <b>${v}</b> (${(v/tot*100).toFixed(1)}%)</span>`).join('')}</div></div>`}
 function lineChart(series,labels,title){const W=640,H=300,pl=42,pb=34,pt=16,pr=12;
  const max=Math.max(1,...series.flatMap(s=>s.data)),n=labels.length;
  const X=i=>pl+(n<2?0:i/(n-1))*(W-pl-pr),Y=v=>H-pb-(v/max)*(H-pb-pt);
@@ -478,7 +527,7 @@ function lineChart(series,labels,title){const W=640,H=300,pl=42,pb=34,pt=16,pr=1
  const step=Math.max(1,Math.ceil(n/12));
  for(let i=0;i<n;i+=step)g+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle" fill="#93a0bb" font-size="11">${esc(labels[i])}</text>`;
  const lines=series.map((s,si)=>`<polyline fill="none" stroke="${PALETTE[si%PALETTE.length]}" stroke-width="2.5" points="${s.data.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/><circle cx="${X(n-1)}" cy="${Y(s.data[n-1])}" r="4" fill="${PALETTE[si%PALETTE.length]}"/>`).join('');
- return `<h3>${esc(title)}</h3><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${g}${lines}</svg><div class="legend">${series.map((s,i)=>`<span><span style="color:${PALETTE[i%PALETTE.length]}">■</span> ${esc(s.name)}: <b>${s.data[n-1]}</b></span>`).join('')}</div>`}
+ return `<h3>${esc(title)}</h3><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${g}${lines}</svg><div class="legend">${series.map((s,i)=>`<span><span style="color:${PALETTE[i%PALETTE.length]}">■</span> ${ent(s.name)}: <b>${s.data[n-1]}</b></span>`).join('')}</div>`}
 
 async function loadPalmaresExtra(h116,h115){try{
  awards=preText(h116).split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
@@ -518,10 +567,10 @@ function renderCompRanking(){const{c,data}=compRankingData();if(!c)return;
  $('#pal-crank-out').className='';
  $('#pal-crank-out').innerHTML=`<p class="mut small">${esc(c.name)} · clasificación por ${label.toLowerCase()} (títulos)${invertOrder?' · orden invertido':''}</p>
  <div class="scroll scrollbox"><table><tr><th class="n">#</th><th>${label}</th><th class="n">Títulos</th></tr>
- ${rows.map(([k,v],i)=>`<tr${i===0&&!invertOrder?' class="champ"':''}><td class="n">${invertOrder?rows.length-i:i+1}</td><td>${crankMode==='teams'?badgeImg(k):''}<span class="clickable" data-entity="${esc(k)}">${esc(k)}</span></td><td class="n"><b>${v}</b></td></tr>`).join('')||'<tr><td colspan="3" class="mut">Sin títulos en ese rango.</td></tr>'}
+ ${rows.map(([k,v],i)=>`<tr${i===0&&!invertOrder?' class="champ"':''}><td class="n">${invertOrder?rows.length-i:i+1}</td><td>${crankMode==='teams'?badgeImg(k):''}${crankMode==='countries'?esc(k):ent(k)}</td><td class="n"><b>${v}</b></td></tr>`).join('')||'<tr><td colspan="3" class="mut">Sin títulos en ese rango.</td></tr>'}
  </table></div>`;bindEntities($('#pal-crank-out'))}
 function renderCompChart(type){const{c,data}=compRankingData();if(!c)return;const out=$('#pal-chart-out');
- if(type==='bars')out.innerHTML=barChart(data.slice(0,15),`Títulos en ${c.name} (top 15)`);
+ if(type==='bars')out.innerHTML=barChart(data.slice(0,15),`Títulos en ${c.name} (top 15)`,crankMode!=='countries');
  else if(type==='donut'){const top=data.slice(0,9),rest=data.slice(9).reduce((a,d)=>a+d[1],0);
   out.innerHTML=donutChart(rest?[...top,['Resto',rest]]:top,`Distribución de títulos en ${c.name}`)}
  else renderEvolution(c)}
@@ -560,7 +609,7 @@ function renderEvolution(c){const rows=c.rows.slice().sort((a,b)=>a.season-b.sea
   $('#pal-evo-counter').innerHTML=`Edición ${upto} <span class="of">de ${rows.length}</span>`;
   const last=part[part.length-1];
   $('#pal-evo-season').textContent=last?`Temporada ${last.season}`:'Antes de empezar';
-  $('#pal-evo-champ').innerHTML=last?`Campeón: <b>${esc(keyOf(last)||'—')}</b>`:'Pulsa Play para ver la historia avanzar';
+  $('#pal-evo-champ').innerHTML=last?`Campeón: <b>${crankMode==='countries'?esc(keyOf(last)||'—'):ent(keyOf(last))}</b>`:'Pulsa Play para ver la historia avanzar';
   race.style.height=(ranked.length?ranked.length*42:64)+'px';
   if(!ranked.length){race.innerHTML='<div class="race-empty">Aún no hay campeones… dale al Play ▶</div>';rowEls.clear()}
   else{if(race.querySelector('.race-empty'))race.innerHTML='';
@@ -642,7 +691,7 @@ function entityRecords(name,type){const recs=[];
   if(top.some(d=>d[0]===name))recs.push({comp:type==='manager'?'Mánager del año TSM':'Equipo del año TSM',wins:aw[0][1],shared:top.length>1})}
  return recs}
 let currentEntity=null;
-function showEntity(name){name=String(name||'').trim();if(!name)return;
+function showEntity(name){name=String(name||'').trim();if(!name)return;setState('entidad',name);
  $('#pal-entity').value=name;
  const st=entityStats(name),out=$('#pal-entity-out');currentEntity=st;
  if(!st.type){out.innerHTML='<p class="err">Entidad no encontrada en el palmarés. Elige una de la lista.</p>';return}
@@ -676,31 +725,41 @@ function showEntity(name){name=String(name||'').trim();if(!name)return;
  ${barChart([...byDecade.entries()].sort(),'Títulos por bloque de 10 temporadas')}
  ${byComp.length>1?donutChart(byComp.slice(0,9),'Títulos por competición'):''}`;
  bindEntities(out)}
-function bindEntities(root){root.querySelectorAll('[data-entity]').forEach(el=>el.onclick=()=>{showEntity(el.dataset.entity);
- showSub('palmares','ficha',{scroll:true})})}
+function ent(name,bold){name=String(name||'').trim();
+ if(!validName(name))return esc(name);
+ return `<span class="clickable entity-link" data-entity="${esc(name)}" title="Ver ficha de ${esc(name)}">${bold?'<b>'+esc(name)+'</b>':esc(name)}</span>`}
+function openEntity(name){initSection('palmares');
+ const go=()=>{showEntity(name);showSub('palmares','ficha',{scroll:true})};
+ if(honours.length)go();else loadPalmares().then(go)}
+function bindEntities(root){/* delegación global: ver listener de documento */}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-entity]');
+ if(!el||el.closest('.suggest')||el.closest('.mainnav'))return;
+ openEntity(el.dataset.entity)});
 function compareEntities(){const A=$('#pal-cmp-a').value.trim(),B=$('#pal-cmp-b').value.trim(),out=$('#pal-cmp-out');
+ if(A)setState('cmpA',A);if(B)setState('cmpB',B);
  if(!A||!B){out.innerHTML='<p class="err">Selecciona dos entidades para comparar.</p>';return}
  if(norm(A)===norm(B)){out.innerHTML='<p class="err">Selecciona dos entidades diferentes.</p>';return}
  const a=entityStats(A),b=entityStats(B);
  if(!a.type||!b.type){out.innerHTML='<p class="err">Alguna entidad no consta en el palmarés.</p>';return}
  const bar=(label,va,vb)=>{const tot=va+vb||1;return `<p class="small" style="margin:8px 0 2px"><b>${label}</b></p>
   <div class="cmpbar"><div style="background:var(--a);width:${va/tot*100}%"></div><div style="background:var(--b);width:${vb/tot*100}%"></div></div>
-  <div class="legend"><span style="color:var(--a)">${esc(A)}: <b>${va}</b></span><span style="color:var(--b)">${esc(B)}: <b>${vb}</b></span></div>`};
+  <div class="legend"><span style="color:var(--a)">${ent(A)}: <b>${va}</b></span><span style="color:var(--b)">${ent(B)}: <b>${vb}</b></span></div>`};
  const comps=[...new Set([...a.details.keys(),...b.details.keys()])].sort((x,y)=>x.localeCompare(y,'es'));
  const hl=$('#pal-cmp-highlight').checked;
  const cell=(v,other)=>`<td class="n"${hl&&v>other?' style="background:rgba(245,197,66,.15);font-weight:700"':''}>${v}</td>`;
  out.innerHTML=bar('Campeonatos',a.titles,b.titles)+bar('Subcampeonatos',a.runners,b.runners)+
  `<details open><summary>Detalle por competición</summary><div class="scroll"><table>
- <tr><th>Competición</th><th class="n">${esc(A)} 🏆</th><th class="n">${esc(B)} 🏆</th><th class="n">${esc(A)} sub.</th><th class="n">${esc(B)} sub.</th></tr>
+ <tr><th>Competición</th><th class="n">${ent(A)} 🏆</th><th class="n">${ent(B)} 🏆</th><th class="n">${ent(A)} sub.</th><th class="n">${ent(B)} sub.</th></tr>
  ${comps.map(c=>{const da=a.details.get(c)||{champ:[],runner:[]},db=b.details.get(c)||{champ:[],runner:[]};
   return `<tr><td>${esc(c)}</td>${cell(da.champ.length,db.champ.length)}${cell(db.champ.length,da.champ.length)}${cell(da.runner.length,db.runner.length)}${cell(db.runner.length,da.runner.length)}</tr>`}).join('')}
  </table></div></details>`}
-function renderSeasonView(){const n=+$('#pal-season-num').value||37;
+function renderSeasonView(){const n=+$('#pal-season-num').value||37;setState('temp',n);
  const rows=[];for(const c of honours)for(const r of c.rows)if(r.season===n)rows.push({comp:c.name,...r});
  $('#pal-season-out').className='';
  $('#pal-season-out').innerHTML=rows.length?`<p class="mut small">Temporada ${n} · ${rows.length} competiciones disputadas</p>
  <div class="scroll scrollbox"><table><tr><th>Competición</th><th>Campeón</th><th>Subcampeón</th><th>Mánager camp.</th></tr>
- ${rows.map(r=>`<tr><td>${esc(r.comp)}</td><td>${badgeImg(r.champ)}<span class="clickable" data-entity="${esc(r.champ)}"><b>${esc(r.champ)}</b></span></td><td>${badgeImg(r.runner)}${esc(r.runner)}</td><td>${esc(cleanMgr(r.mgrChamp))}</td></tr>`).join('')}
+ ${rows.map(r=>`<tr><td>${esc(r.comp)}</td><td>${badgeImg(r.champ)}${ent(r.champ,true)}</td><td>${badgeImg(r.runner)}${ent(r.runner)}</td><td>${ent(cleanMgr(r.mgrChamp))}</td></tr>`).join('')}
  </table></div>`:`<p class="mut">Sin competiciones registradas en la temporada ${n}.</p>`;
  bindEntities($('#pal-season-out'))}
 function renderSabias(){const mgrTeams=new Map(),mgrRunners=new Map();
@@ -763,38 +822,117 @@ function parseTables(t){const out=[];let cur=null;
  return out.filter(x=>x.rows.length)}
 async function loadClasificaciones(){try{
  await loadBadges();
- tables=parseTables(preText(await fetchText(FORO+'h133-alltimetablesdb-html')));
- const seasons=[...new Set(tables.map(t=>t.season))].sort((a,b)=>b-a);
- $('#cla-season').innerHTML=seasons.map(s=>`<option value="${s}">Temporada ${s}</option>`).join('');
- fillLeagues();
- /* equipos para las sugerencias propias: se leen de tables al teclear */
+ const [h133]=await Promise.all([fetchText(FORO+'h133-alltimetablesdb-html'),loadResults().catch(()=>null)]);
+ tables=parseTables(preText(h133));
+ const seasons=[...new Set([...tables.map(t=>t.season),
+  ...Object.values(caraData).flatMap(d=>d.rows.map(r=>r.s))])].sort((a,b)=>b-a);
+ $('#cla-season').innerHTML='<option value="todas">Todas</option>'+
+  seasons.map(s=>`<option value="${s}">Temporada ${s}</option>`).join('');
+ const wantTemp=hashState.claTemp,wantComp=hashState.claComp;
+ fillCompetitions();
+ if(wantTemp)hashState.claTemp=wantTemp;if(wantComp)hashState.claComp=wantComp;
+ applyClaHash();
 }catch(e){fail($('#cla-out'),e)}}
-function fillLeagues(){const s=+$('#cla-season').value;
- const leagues=tables.filter(t=>t.season===s).map(t=>t.league);
- $('#cla-league').innerHTML=leagues.map(l=>`<option>${esc(l)}</option>`).join('');
+/* Ligas = tablas oficiales h133. No ligueras = competiciones de la base de
+   resultados que no son liga (Champions, Europa League, copas, selecciones…),
+   combinando categorías si comparten nombre. */
+const isLeagueCompName=c=>/^(liga|superliga|torneo apertura|torneo clausura)/i.test(c)
+ ||/sub ?21\/23$/i.test(c)||/de filiales$/i.test(c);
+function claCompetitions(){
+ const leagues=[...new Set(tables.map(t=>t.league))].sort((a,b)=>a.localeCompare(b,'es'));
+ const others=[...new Set(Object.values(caraData).flatMap(d=>d.rows.map(r=>r.c)))]
+  .filter(c=>!isLeagueCompName(c)).sort((a,b)=>a.localeCompare(b,'es'));
+ return{leagues,others}}
+function fillCompetitions(){
+ const{leagues,others}=claCompetitions();
+ $('#cla-league').innerHTML=
+  '<option value="__ligas">Todas las ligas</option>'+
+  '<option value="__todas">Todas las competiciones</option>'+
+  leagues.map(l=>`<option value="liga:${esc(l)}">${esc(l)}</option>`).join('')+
+  others.map(c=>`<option value="comp:${esc(c)}">${esc(c)}</option>`).join('');
  renderTable()}
-function renderTable(){const s=+$('#cla-season').value,l=$('#cla-league').value;
- const t=tables.find(x=>x.season===s&&x.league===l);if(!t)return;
+function applyClaHash(){
+ if(hashState.claTemp&&[...$('#cla-season').options].some(o=>o.value===hashState.claTemp))
+  $('#cla-season').value=hashState.claTemp;
+ if(hashState.claComp&&[...$('#cla-league').options].some(o=>o.value===hashState.claComp))
+  $('#cla-league').value=hashState.claComp;
+ if(hashState.equipo){$('#cla-team').value=hashState.equipo}
+ renderTable();
+ if(hashState.equipo&&curSub==='historial')$('#cla-team-btn').click()}
+/* Agrega filas {team,pj,g,e,p,gf,gc,pts,season} en una clasificación.
+   Orden: puntos, diferencia, goles a favor, victorias, nombre. */
+function aggregateStandings(rows){
+ const m=new Map();
+ for(const r of rows){const e=m.get(r.team)||{team:r.team,pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,temps:new Set()};
+  e.pj+=r.pj;e.g+=r.g;e.e+=r.e;e.p+=r.p;e.gf+=r.gf;e.gc+=r.gc;e.pts+=r.pts;
+  if(r.season)e.temps.add(r.season);m.set(r.team,e)}
+ return [...m.values()].sort((a,b)=>b.pts-a.pts||(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf||b.g-a.g||a.team.localeCompare(b.team,'es'))}
+function resultsStandingsRows(comp,season){
+ /* Desde la base de resultados: 3/1/0 con el resultado oficial (sanciones
+    incluidas; penaltis = empate). GF/GC también oficiales, para que la
+    tabla sea coherente consigo misma. */
+ const rows=[];
+ for(const d of Object.values(caraData))for(const r of d.rows){
+  if(comp&&r.c!==comp)continue;
+  if(season&&r.s!==season)continue;
+  rows.push({team:r.h,pj:1,g:r.oh>r.oa?1:0,e:r.oh===r.oa?1:0,p:r.oh<r.oa?1:0,gf:r.oh,gc:r.oa,pts:r.oh>r.oa?3:r.oh===r.oa?1:0,season:r.s});
+  rows.push({team:r.a,pj:1,g:r.oa>r.oh?1:0,e:r.oa===r.oh?1:0,p:r.oa<r.oh?1:0,gf:r.oa,gc:r.oh,pts:r.oa>r.oh?3:r.oa===r.oh?1:0,season:r.s})}
+ return rows}
+function renderTable(){
+ const seasonVal=$('#cla-season').value,compVal=$('#cla-league').value||'__ligas';
+ const season=seasonVal==='todas'?null:+seasonVal;
+ setState('claTemp',seasonVal);setState('claComp',compVal);
+ let title,rows,note='',showTemps=false;
+ if(compVal.startsWith('liga:')&&season){
+  const league=compVal.slice(5);
+  const t=tables.find(x=>x.season===season&&x.league===league);
+  title=`Temporada ${season} · ${league}`;
+  rows=t?t.rows.map(r=>({...r,temps:new Set([season])})):[];
+  note='Tabla oficial de esa temporada.';
+ }else if(compVal==='__ligas'||compVal.startsWith('liga:')){
+  /* Como h132: suma de tablas de liga; Apertura/Clausura excluidos del
+     combinado «Todas las ligas» para no duplicar esa temporada. */
+  const league=compVal.startsWith('liga:')?compVal.slice(5):null;
+  const src=tables.filter(t=>(!season||t.season===season)&&(!league||t.league===league)
+   &&(league||!/apertura|clausura/i.test(t.league)));
+  rows=aggregateStandings(src.flatMap(t=>t.rows.map(r=>({...r,season:t.season}))));
+  title=(season?`Temporada ${season}`:'Todas las temporadas')+' · '+(league||'Todas las ligas');
+  note=league?'Suma de todas las tablas de esa liga (h133).'
+   :'Suma de todas las tablas de liga (h133), sin Apertura/Clausura, como h132.';
+  showTemps=!season;
+ }else{
+  const comp=compVal==='__todas'?null:compVal.slice(5);
+  const raw=resultsStandingsRows(comp,season);
+  rows=aggregateStandings(raw);
+  title=(season?`Temporada ${season}`:'Todas las temporadas')+' · '+(comp||'Todas las competiciones');
+  note=`Desde la base de resultados: ${raw.length/2} partidos, 3/1/0 con resultado oficial (sanciones incluidas, penaltis = empate).`;
+  showTemps=!season;
+ }
  $('#cla-out').className='';
- $('#cla-out').innerHTML=`<p class="mut small">Temporada ${s} · ${esc(l)} · ${t.rows.length} equipos</p>
- <div class="scroll"><table><tr><th class="n">Pos</th><th>Equipo</th><th class="n">PJ</th><th class="n">G</th><th class="n">E</th><th class="n">P</th><th class="n">GF</th><th class="n">GC</th><th class="n">Dif</th><th class="n">Pts</th></tr>
- ${t.rows.map(r=>`<tr${r.pos===1?' class="champ"':''}><td class="n">${r.pos}</td><td>${badgeImg(r.team)}${r.pos===1?'<b>'+esc(r.team)+'</b>':esc(r.team)}</td><td class="n">${r.pj}</td><td class="n">${r.g}</td><td class="n">${r.e}</td><td class="n">${r.p}</td><td class="n">${r.gf}</td><td class="n">${r.gc}</td><td class="n">${esc(r.dif)}</td><td class="n"><b>${r.pts}</b></td></tr>`).join('')}
+ $('#cla-out').innerHTML=`<p class="mut small">${esc(title)} · ${rows.length} equipos. ${esc(note)}</p>
+ <div class="scroll"><table><tr><th class="n">Pos</th><th>Equipo</th>${showTemps?'<th class="n">Temp.</th>':''}<th class="n">PJ</th><th class="n">G</th><th class="n">E</th><th class="n">P</th><th class="n">GF</th><th class="n">GC</th><th class="n">Dif</th><th class="n">Pts</th></tr>
+ ${rows.map((r,i)=>{const dif=r.gf-r.gc;return `<tr${i===0?' class="champ"':''}><td class="n">${i+1}</td><td>${badgeImg(r.team)}${ent(r.team,i===0)}</td>${showTemps?`<td class="n">${r.temps?r.temps.size:''}</td>`:''}<td class="n">${r.pj}</td><td class="n">${r.g}</td><td class="n">${r.e}</td><td class="n">${r.p}</td><td class="n">${r.gf}</td><td class="n">${r.gc}</td><td class="n">${dif>0?'+':''}${dif}</td><td class="n"><b>${r.pts}</b></td></tr>`}).join('')||'<tr><td colspan="11" class="mut">Sin datos para esa combinación.</td></tr>'}
  </table></div>`}
-$('#cla-season').onchange=fillLeagues;$('#cla-league').onchange=renderTable;
-$('#cla-team-btn').onclick=()=>{const q=norm($('#cla-team').value);if(!q)return;
+$('#cla-season').onchange=renderTable;$('#cla-league').onchange=renderTable;
+$('#cla-team-btn').onclick=()=>{const q=norm($('#cla-team').value);if(!q)return;setState('equipo',$('#cla-team').value.trim());
  const hits=[];for(const t of tables)for(const r of t.rows)if(norm(r.team)===q)hits.push({s:t.season,l:t.league,...r});
  hits.sort((a,b)=>b.s-a.s);
  if(!hits.length){$('#cla-team-out').innerHTML='<p class="err">Equipo no encontrado en las clasificaciones históricas. Elige uno de la lista.</p>';return}
  const titles=hits.filter(h=>h.pos===1).length;
- $('#cla-team-out').innerHTML=`<p class="mut small">${badgeImg(hits[0].team)}<b>${esc(hits[0].team)}</b> · ${hits.length} temporadas de liga · ${titles} título(s) de liga</p>
+ $('#cla-team-out').innerHTML=`<p class="mut small">${badgeImg(hits[0].team)}${ent(hits[0].team,true)} · ${hits.length} temporadas de liga · ${titles} título(s) de liga</p>
  <div class="scroll"><table><tr><th class="n">Temp.</th><th>Liga</th><th class="n">Pos</th><th class="n">PJ</th><th class="n">G-E-P</th><th class="n">GF-GC</th><th class="n">Pts</th></tr>
  ${hits.map(h=>`<tr${h.pos===1?' class="champ"':''}><td class="n">T${h.s}</td><td>${esc(h.l)}</td><td class="n">${h.pos}</td><td class="n">${h.pj}</td><td class="n">${h.g}-${h.e}-${h.p}</td><td class="n">${h.gf}-${h.gc}</td><td class="n"><b>${h.pts}</b></td></tr>`).join('')}
  </table></div>`};
 
 
 /* ---------- Iconos de trofeo por competición: SVG dibujados en código propio,
-   genéricos, sin logos ni marcas. Forma según tipo y acento según ámbito. ---------- */
+   genéricos, sin logos ni marcas. Forma según tipo y acento según ámbito.
+   GUARDADOS PERO DESACTIVADOS (22/12/2026, decisión de Gary): el set completo
+   de 65 iconos sigue aquí abajo; para reactivarlos basta poner
+   TROPHIES_ENABLED=true. No se dibuja ninguno mientras esté en false. ---------- */
+const TROPHIES_ENABLED=false;
 function trophyIcon(comp){
+ if(!TROPHIES_ENABLED)return '';
  const n=norm(comp);
  let hash=0;for(const ch of comp)hash=(hash*31+ch.charCodeAt(0))>>>0;
  const hues=[210,265,190,330,150,25,45,355,175,285];
@@ -844,13 +982,26 @@ function parseResults(t){let sec=null;const data={};
   if(l.startsWith('## ')){sec=l.slice(3).split(' (')[0];data[sec]={rows:[],teams:new Map()};continue}
   if(!sec||l.startsWith('Temporada,'))continue;const f=parseCsvLine(l);if(f.length<7)continue;
   const r={s:+f[0].slice(1),c:f[1],r:f[2],h:f[3],hg:+f[4],ag:+f[5],a:f[6],n:f[7]||''};
+  const sx=r.n.match(/oficial (\d+)-(\d+)/);
+  r.oh=sx?+sx[1]:r.hg;r.oa=sx?+sx[2]:r.ag; /* oficial (sanción táctica T) vs campo, como el original */
   data[sec].rows.push(r);for(const x of[r.h,r.a])data[sec].teams.set(x,(data[sec].teams.get(x)||0)+1)}
  return data}
-async function loadCara(){try{
+let resultsPromise=null;
+function loadResults(){if(!resultsPromise)resultsPromise=(async()=>{
  await loadBadges();
  caraData=parseResults(await fetchText('https://alantsm.github.io/Headtoheadrecorddb/results.txt'));
+ return caraData})();return resultsPromise}
+async function loadCara(){try{
+ await loadResults();
+ applyCaraHash();
  renderCats();fillCaraTeams();renderCara();
 }catch(e){fail($('#cara-out'),e)}}
+function applyCaraHash(){
+ if(hashState.cat&&caraData[hashState.cat])caraCat=hashState.cat;
+ if(hashState.a)$('#cara-a').value=hashState.a;
+ if(hashState.b)$('#cara-b').value=hashState.b;
+ $('#cara-ignore').checked=hashState.sanc==='1';
+ if(caraData[caraCat]){renderCats();renderCara()}}
 function renderCats(){$('#cara-cats').innerHTML=CATS.filter(c=>caraData[c[0]]).map(([k,n])=>
  `<button class="pill" data-k="${k}" style="cursor:pointer;${k===caraCat?'border-color:var(--acc);color:var(--acc)':''}">${n} <b>${caraData[k].teams.size}</b></button>`).join('');
  document.querySelectorAll('#cara-cats .pill').forEach(b=>b.onclick=()=>{caraCat=b.dataset.k;renderCats();fillCaraTeams();renderCara()})}
@@ -867,25 +1018,60 @@ function renderCara(){const A=$('#cara-a').value.trim(),B=$('#cara-b').value.tri
  const nameB=ms.length?(norm(ms[0].h)===norm(B)?ms[0].h:ms[0].a):B;
  const comps=[...new Set(ms.map(r=>r.c))].sort((a,b)=>a.localeCompare(b,'es'));
  const seasons=[...new Set(ms.map(r=>r.s))].sort((a,b)=>a-b);
- const keep=(id,opts,all)=>{const v=$(id).value;$(id).innerHTML=`<option value="">${all}</option>`+opts.map(o=>`<option${String(o)===v?' selected':''}>${esc(o)}</option>`).join('')};
- keep('#cara-comp',comps,'Todas');keep('#cara-from',seasons.map(s=>'T'+s),'Primera');keep('#cara-to',seasons.map(s=>'T'+s),'Última');
+ const keep=(id,opts,all,want)=>{const v=want!=null?want:$(id).value;
+  $(id).innerHTML=`<option value="">${all}</option>`+opts.map(o=>`<option${String(o)===String(v)?' selected':''}>${esc(o)}</option>`).join('')};
+ keep('#cara-comp',comps,'Todas',hashState.caraComp);
+ keep('#cara-from',seasons.map(s=>'T'+s),'Primera',hashState.desde);
+ keep('#cara-to',seasons.map(s=>'T'+s),'Última',hashState.hasta);
  const fc=$('#cara-comp').value,ff=$('#cara-from').value?+$('#cara-from').value.slice(1):0,ft=$('#cara-to').value?+$('#cara-to').value.slice(1):999;
+ const ignore=$('#cara-ignore').checked;
+ setState('a',nameA);setState('b',nameB);setState('cat',caraCat);
+ setState('caraComp',fc);setState('desde',$('#cara-from').value);setState('hasta',$('#cara-to').value);
+ setState('sanc',ignore?'1':'');
  ms=ms.filter(r=>(!fc||r.c===fc)&&r.s>=ff&&r.s<=ft).sort((x,y)=>y.s-x.s);
- let wa=0,d=0,wb=0,gfa=0,gfb=0;
- for(const r of ms){const aHome=norm(r.h)===norm(nameA);const ga=aHome?r.hg:r.ag,gb=aHome?r.ag:r.hg;gfa+=ga;gfb+=gb;
-  if(ga>gb)wa++;else if(ga<gb)wb++;else d++}
+ /* Criterio original: sin ignorar, victoria/empate/derrota y puntos según el
+    resultado oficial (sanción táctica T, nota «oficial X-Y»); ignorando, según
+    el resultado del campo. Los goles mostrados son siempre los del campo.
+    No se excluye ningún partido. */
+ const resOf=r=>{const aHome=norm(r.h)===norm(nameA);
+  const ga=aHome?(ignore?r.hg:r.oh):(ignore?r.ag:r.oa);
+  const gb=aHome?(ignore?r.ag:r.oa):(ignore?r.hg:r.oh);
+  return ga>gb?'a':ga<gb?'b':'d'};
+ let wa=0,d=0,wb=0,gfa=0,gfb=0,sanc=0;
+ for(const r of ms){const aHome=norm(r.h)===norm(nameA);
+  gfa+=aHome?r.hg:r.ag;gfb+=aHome?r.ag:r.hg;
+  if(/oficial \d+-\d+/.test(r.n))sanc++;
+  const res=resOf(r);if(res==='a')wa++;else if(res==='b')wb++;else d++}
  const n=ms.length,p=x=>n?(x/n*100).toFixed(1):'0.0';
+ const ptsA=wa*3+d,ptsB=wb*3+d;
+ const last5=ms.slice(0,5);
+ let streakTxt='—';
+ if(n){const first=resOf(ms[0]);let k=0;
+  while(k<n&&resOf(ms[k])===first)k++;
+  streakTxt=first==='d'?`${k} empate${k!==1?'s':''} seguidos`
+   :`${k} victoria${k!==1?'s':''} seguida${k!==1?'s':''} de ${first==='a'?nameA:nameB}`}
  out.className='';
  out.innerHTML=`
- <div class="vs"><div>${badgeImg(nameA,'big')}<div class="team" style="color:var(--a)">${esc(nameA)}</div></div>
+ <div class="vs"><div>${badgeImg(nameA,'big')}<div class="team" style="color:var(--a)">${ent(nameA)}</div></div>
  <div>${donut(wa,d,wb)}</div>
- <div>${badgeImg(nameB,'big')}<div class="team" style="color:var(--b)">${esc(nameB)}</div></div></div>
+ <div>${badgeImg(nameB,'big')}<div class="team" style="color:var(--b)">${ent(nameB)}</div></div></div>
  <div class="scorebar"><div style="background:var(--a);width:${p(wa)}%">${wa} (${p(wa)}%)</div><div style="background:var(--d);width:${p(d)}%">${d} empates</div><div style="background:var(--b);width:${p(wb)}%">${wb} (${p(wb)}%)</div></div>
- <p class="mut small" style="text-align:center">Goles: ${esc(nameA)} ${gfa} · ${esc(nameB)} ${gfb}${n?` · Media ${( (gfa+gfb)/n ).toFixed(2)} goles/partido`:''}</p>
- ${n?`<div class="scroll"><table><tr><th class="n">Temp.</th><th>Competición</th><th>Fase</th><th>Partido</th><th class="n">Resultado</th></tr>
- ${ms.map(r=>`<tr><td class="n">T${r.s}</td><td>${esc(r.c)}</td><td>${esc(r.r)}</td><td>${badgeImg(r.h)}${esc(r.h)} – ${badgeImg(r.a)}${esc(r.a)}${r.n?`<span class="tag">${esc(r.n)}</span>`:''}</td><td class="n"><b>${r.hg}-${r.ag}</b></td></tr>`).join('')}
+ <p class="mut small" style="text-align:center">Goles (campo): ${esc(nameA)} ${gfa} · ${esc(nameB)} ${gfb}${n?` · Media ${((gfa+gfb)/n).toFixed(2)} goles/partido`:''} · Puntos entre ambos: ${ptsA}–${ptsB}${ignore?' · <b>ignorando sanciones</b>':''}${sanc?` · ${sanc} partido${sanc!==1?'s':''} con sanción`:''}</p>
+ ${n?`<div class="cara-extra">
+  <div class="panel"><h3>Últimos ${last5.length} enfrentamientos</h3>
+  <ul class="last5">${last5.map(r=>`<li><span class="tag">T${r.s}</span> ${esc(r.c)} · ${badgeImg(r.h)}${ent(r.h)} <b>${r.hg}-${r.ag}</b> ${badgeImg(r.a)}${ent(r.a)}${r.n?`<span class="tag">${esc(r.n)}</span>`:''}</li>`).join('')}</ul></div>
+  <div class="panel"><h3>Racha actual</h3><p class="streak">${esc(streakTxt)}</p>
+  <p class="mut small">Según los filtros actuales${ignore?' e ignorando sanciones':' (resultado oficial)'}, del enfrentamiento más reciente hacia atrás.</p></div>
+ </div>
+ <div class="scroll"><table><tr><th class="n">Temp.</th><th>Competición</th><th>Fase</th><th>Partido</th><th class="n">Resultado</th></tr>
+ ${ms.map(r=>`<tr><td class="n">T${r.s}</td><td>${esc(r.c)}</td><td>${esc(r.r)}</td><td>${badgeImg(r.h)}${ent(r.h)} – ${badgeImg(r.a)}${ent(r.a)}${r.n?`<span class="tag">${esc(r.n)}</span>`:''}</td><td class="n"><b>${r.hg}-${r.ag}</b></td></tr>`).join('')}
  </table></div>`:'<p class="mut">Sin enfrentamientos con esos filtros.</p>'}`}
-for(const id of ['#cara-a','#cara-b','#cara-comp','#cara-from','#cara-to'])$(id).addEventListener('change',renderCara);
+for(const id of ['#cara-a','#cara-b','#cara-comp','#cara-from','#cara-to'])$(id).addEventListener('change',()=>{
+ if(id==='#cara-comp')setState('caraComp',$('#cara-comp').value);
+ if(id==='#cara-from')setState('desde',$('#cara-from').value);
+ if(id==='#cara-to')setState('hasta',$('#cara-to').value);
+ renderCara()});
+$('#cara-ignore').addEventListener('change',renderCara);
 $('#cara-swap').onclick=()=>{const a=$('#cara-a').value;$('#cara-a').value=$('#cara-b').value;$('#cara-b').value=a;renderCara()};
 
 fromHash();
@@ -968,6 +1154,8 @@ function attachSuggest(inp,source,onPick,limit){
  document.addEventListener('mousedown',e=>{if(!wrap.contains(e.target))close()});
  inp.addEventListener('blur',()=>setTimeout(close,140));
  return{show,close}}
+attachSuggest($('#global-q'),entitySuggestions,name=>{openEntity(name);$('#global-q').value=''});
+$('#global-q').addEventListener('focus',()=>initSection('palmares'));
 attachSuggest($('#pal-q'),entitySuggestions,()=>renderPalmares());
 attachSuggest($('#pal-grank-q'),()=>globalRankingData().map(([k,v])=>({name:k,meta:v+' 🏆',badge:grankMode!=='mgrs'})),()=>renderGlobalRanking());
 attachSuggest($('#pal-entity'),entitySuggestions,name=>showEntity(name));
